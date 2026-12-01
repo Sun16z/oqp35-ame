@@ -1,0 +1,7 @@
+.lake/
+.venv/
+.venv_agent/
+__pycache__/
+*.pyc
+search/checkpoints*/
+.DS_Store

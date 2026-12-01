@@ -1,0 +1,17 @@
+import Oqp35Ame
+
+/-! Axiom audit: every theorem must depend strictly on `[propext, Classical.choice, Quot.sound]`. -/
+#print axioms Oqp35Ame.false_of_farkas_identity
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N9_excludes_R3
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N11_excludes_R1
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N13_excludes_R8
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N15_excludes_R7
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N17_excludes_R22
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N19_excludes_R18
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N21_excludes_R55
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N23_excludes_R47
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N25_excludes_R139
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N27_excludes_R119
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N29_excludes_R398
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N31_excludes_R299
+#print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N33_excludes_R858

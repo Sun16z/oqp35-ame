@@ -1,0 +1,17 @@
+[project]
+name = "oqp35-ame-search"
+version = "0.1.0"
+description = "Numerical and algebraic search pipeline for Open Quantum Problem #35 (AME(13, 26) and small unsolved AME cells)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+exact = [
+    "sympy>=1.13",
+]
+gpu = [
+    "torch>=2.5.0",
+]
