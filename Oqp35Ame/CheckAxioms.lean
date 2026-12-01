@@ -1,7 +1,8 @@
 import Oqp35Ame
 
-/-! Axiom audit: every theorem must depend strictly on `[propext, Classical.choice, Quot.sound]`. -/
-#print axioms Oqp35Ame.false_of_farkas_identity
+/-! Unconditional pure-kernel audit: strictly `[propext, Classical.choice, Quot.sound]`. -/
+#print axioms Oqp35Ame.fastChoose_eq_choose
+#print axioms Oqp35Ame.false_of_farkas_cert
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N9_excludes_R3
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N11_excludes_R1
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N13_excludes_R8
