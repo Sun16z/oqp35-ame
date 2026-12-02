@@ -40,6 +40,9 @@ For odd $N = 2k + 1$, Pandya~\cite{pandya2026} analyzes the \emph{all-cut coupli
 where $\rho_{\mathrm{bin}} = \sum_{a} p_a |u_a\rangle\langle u_a|$ is a $k$-uniform $N$-qubit mixed state of rank $R$, and $|v_a\rangle_q$ are projected branches of an $\mathrm{AME}(N+1, q)$ parent whose cross-blocks vanish on every $k$-party cut.
 By Theorem~II.6 of~\cite{pandya2026}, for any odd prime power $q \ge N$, all-cut coupling succeeds if and only if $\mu_N \le q$, where $\mu_N$ is the minimum rank of any (not necessarily equal-spectrum) $k$-uniform $N$-qubit density matrix.
 Consequently, lower bounds on $\mu_N$ directly rule out all-cut constructions of $\mathrm{AME}(N, 2q)$ for all $q < \mu_N$.
+At $N = 13$ the all-cut route to $\mathrm{AME}(13, 26)$ requires $\mu_{13} \le 13$, whereas currently $9 \le \mu_{13} \le 16$.
+An $\mathrm{AME}(13, 26)$ state has since been constructed by a different, mixed-phase method that does not use a low-rank qubit mixture~\cite{pandya2026b}; we confirmed it independently by an exact check over $\mathbb{F}_{13}$ of all $1716$ balanced cuts (all $1{,}249{,}248$ signed conditions, companion repository).
+The question $\mu_{13} \le 13$ therefore no longer decides that cell, but $\mu_{13}$ itself remains open.
 
 \section{Shor--Laflamme Enumerators and Exact \texorpdfstring{$R$}{R}-Decoupling}
 Let $\rho$ be a $k$-uniform $N$-qubit density matrix of rank at most $R$ ($N = 2k + 1$).
@@ -205,7 +208,7 @@ All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), the first inequality 
 \section{Documented Barriers Beyond All-Cut Coupling}
 To clarify the boundary of current constructions for open $\mathrm{AME}(N, d)$ cells, we also record three verified structural barriers from our companion Python suite:
 \begin{enumerate}
-  \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (to settle all-cut $\mathrm{AME}(13, 26)$) requires 2-copy or state-polynomial SDPs.
+  \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (which would rule out the all-cut route to $\mathrm{AME}(13, 26)$; the cell itself is settled by the mixed-phase construction of~\cite{pandya2026b}) requires 2-copy or state-polynomial SDPs.
   \item \textbf{Even-$N$ single-pair obstruction for $\mathrm{AME}(10, 6)$}: We constructed an exact $\mathbb{Z}_{10}$-circulant $\mathrm{AME}(10, 3)$ graph state (first row \texttt{[0,0,1,1,1,2,1,1,1,0]}, all 252 cuts full rank over $\mathbb{F}_3$). Unlike odd $N = 7, 9$ where $|B| = |S| + 1$ permits single-pair image exclusion $T_{ab}^S = 0$, at even $N = 10$ ($|S| = |B| = 5$) every pair of pure $\mathrm{AME}(10, 3)$ branches produces scaled-unitary cross-blocks $T_{ab}^S \in 3^{-5} U(3^5)$ that never vanish individually. Multi-branch $\mathbb{F}_3^2$ phase cancellation reduces the $6^{10}$-dim problem exactly to 9 ten-qubit modes, where L-BFGS-B hits a nonzero stationary plateau (\texttt{mean\_loss\_scaled = 1.817e-02}, $\|\nabla\|_2 = 2.30 \times 10^{-7}$).
   \item \textbf{Combinatorial incidence wall for $\mathrm{AME}(13, 10)$}: We constructed an unweighted $\mathbb{Z}_{13}$-circulant $\mathrm{AME}(13, 5)$ graph state (first row \texttt{[0,0,1,0,0,1,1,1,1,0,0,1,0]}, all 1,716 cuts rank 6 over $\mathbb{F}_5$, 1,716 distinct left-nullvectors) and coupled it to a 6-uniform rank-16 $[[13, 4, 3]]_2$ stabilizer projector. Because 1,678/1,716 cuts support 7 non-identity logical Paulis (12,316 total cut-Pauli incidences; 447--765 cuts per $\delta$-union across 120 pairs), naive $\mathbb{F}_5^{13}$ single-pair image exclusion faces a union-bound expectation of $5^{13}(4/5)^{648} \approx 10^{-54}$, and coordinate descent stalls at 13,090/71,256 violations.
 \end{enumerate}
@@ -213,6 +216,8 @@ To clarify the boundary of current constructions for open $\mathrm{AME}(N, d)$ c
 \begin{thebibliography}{9}
 \bibitem{pandya2026}
 P.~Pandya, \emph{Explicit Absolutely Maximally Entangled states in dimensions twice a prime power}, arXiv:2611.17216v1 (2026).
+\bibitem{pandya2026b}
+P.~Pandya, \emph{Absolutely maximally entangled states in composite dimensions beyond product constructions}, arXiv:2612.00509v1 (2026).
 \bibitem{shi2026}
 F.~Shi et al., \emph{Complete Existence Classification of Seven-Partite Absolutely Maximally Entangled States}, arXiv:2608.01011 (2026).
 \bibitem{huber2017}
