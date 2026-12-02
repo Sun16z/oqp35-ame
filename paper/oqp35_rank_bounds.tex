@@ -20,7 +20,7 @@
 \begin{abstract}
 Let $\mu_N$ denote the minimum rank of an arbitrary-spectrum $k$-uniform $N$-qubit density matrix for odd $N = 2k + 1$.
 By Pandya's all-cut coupling criterion (arXiv:2611.17216v1, Theorem~II.6), an $\mathrm{AME}(N, 2q)$ state exists via all-cut coupling for an odd prime power $q \ge N$ if and only if $\mu_N \le q$.
-Pandya proved finite rank lower bounds for $N \in \{9, 13, 15, 17\}$ via Shadow linear programming (Proposition~II.7) and an asymptotic packing bound $\liminf_{N} (\log_2 \mu_N)/N \ge 1 - \tfrac{1}{2}\log_2 3 \approx 0.207519$ (Proposition~G.1).
+Pandya proved finite rank lower bounds for $N \in \{9, 13, 15, 17\}$ via Shadow linear programming (Proposition~II.7) and an asymptotic packing bound with exponent $1 - \tfrac{1}{2}\log_2 3 \approx 0.207519$ (Proposition~G.1).
 We establish three refinements:
 (i) an exact \emph{$R$-Decoupling Identity} for the complementary purification constraints $D_s^{\mathrm{c}} \ge 0$, which decouples the rank $R$ from the dual Shadow LP and extends exact rational Farkas bounds to $N = 9, 11, \dots, 33$ (full LP, up to $\mu_{33} \ge 859$) and $N = 37, 41$ (canonical basis, up to $\mu_{41} \ge 5281$);
 (ii) the direct Delsarte reduction $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ and $R b_0 \ge 1$ (without Rains shadow inequalities), where Pandya's Proposition~G.1 has the same asymptotic exponent as the quaternary Hamming bound ($\frac{1}{2}\log_2 3 \approx 0.792481$), while inserting the quaternary MRRW-1 bound of Aaltonen (1979) and McEliece--Rodemich--Rumsey--Welch (1977) ($\approx 0.460751$) raises the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$; and
@@ -193,18 +193,19 @@ $N$ & $t$ & $2^N d_0 / Q(0)$ & $\frac{1}{N}\log_2(2^N d_0 / Q(0))$ & Deficit $(\
 
 \section{Pure-Kernel Lean~4.37.0-rc1 Verification}
 All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), the first inequality $2^N d_0 \le R \cdot F(0)$ of Proposition~\ref{thm:delsarte}, and the zero-shadow MRRW-1 certificates at $N = 25, 33$ are formally verified in Lean~4.37.0-rc1 (Mathlib4) \emph{under the linear \texttt{UniformRankSystem} hypotheses of Pandya~\cite{pandya2026} (Appendix~F.2)}; deriving those linear inequalities from Hilbert-space density matrices (as well as defining $A_4^{\mathrm{LP}}$ itself) is not formalized in Lean, whereas all Krawtchouk, MacWilliams, Shadow, and Farkas algebraic reductions are proved completely inside the kernel:
+\sloppy
 \begin{itemize}
   \item \texttt{Oqp35Ame/ShadowLpCore.lean} defines \texttt{fastChoose} (proved equal to \texttt{Nat.choose}), \texttt{krawtchouk4Int}, \texttt{macWilliams}, \texttt{shadowTransform}, \texttt{UniformRankSystem}, and the universal refutation theorem \texttt{false\_of\_farkas\_cert}.
   \item \texttt{Oqp35Ame/RankBoundsCert.lean} proves all 13 finite bounds $N = 9..33$ directly by kernel \texttt{decide} reduction on exact integer Farkas certificates.
   \item \texttt{Oqp35Ame/MrrwBound.lean} proves the first inequality of Proposition~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}) and the zero-shadow MRRW-1 certificates \texttt{mrrw1\_zero\_shadow\_N25\_excludes\_R13} and \texttt{mrrw1\_zero\_shadow\_N33\_excludes\_R167}.
   \item Automated auditing (\texttt{scripts/audit.sh} and \texttt{CheckAxioms.lean}) confirms zero occurrences of \texttt{sorry}, \texttt{native\_decide}, \texttt{admit}, or custom \texttt{axiom}, with all 18 exported theorems depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{itemize}
+\fussy
 
 \section{Documented Barriers Beyond All-Cut Coupling}
 To clarify the boundary of current constructions for open $\mathrm{AME}(N, d)$ cells, we also record three verified structural barriers from our companion Python suite:
 \begin{enumerate}
   \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (to settle all-cut $\mathrm{AME}(13, 26)$) requires 2-copy or state-polynomial SDPs.
-  \sloppy
   \item \textbf{Even-$N$ single-pair obstruction for $\mathrm{AME}(10, 6)$}: We constructed an exact $\mathbb{Z}_{10}$-circulant $\mathrm{AME}(10, 3)$ graph state (first row \texttt{[0,0,1,1,1,2,1,1,1,0]}, all 252 cuts full rank over $\mathbb{F}_3$). Unlike odd $N = 7, 9$ where $|B| = |S| + 1$ permits single-pair image exclusion $T_{ab}^S = 0$, at even $N = 10$ ($|S| = |B| = 5$) every pair of pure $\mathrm{AME}(10, 3)$ branches produces scaled-unitary cross-blocks $T_{ab}^S \in 3^{-5} U(3^5)$ that never vanish individually. Multi-branch $\mathbb{F}_3^2$ phase cancellation reduces the $6^{10}$-dim problem exactly to 9 ten-qubit modes, where L-BFGS-B hits a nonzero stationary plateau (\texttt{mean\_loss\_scaled = 1.817e-02}, $\|\nabla\|_2 = 2.30 \times 10^{-7}$).
   \item \textbf{Combinatorial incidence wall for $\mathrm{AME}(13, 10)$}: We constructed an unweighted $\mathbb{Z}_{13}$-circulant $\mathrm{AME}(13, 5)$ graph state (first row \texttt{[0,0,1,0,0,1,1,1,1,0,0,1,0]}, all 1,716 cuts rank 6 over $\mathbb{F}_5$, 1,716 distinct left-nullvectors) and coupled it to a 6-uniform rank-16 $[[13, 4, 3]]_2$ stabilizer projector. Because 1,678/1,716 cuts support 7 non-identity logical Paulis (12,316 total cut-Pauli incidences; 447--765 cuts per $\delta$-union across 120 pairs), naive $\mathbb{F}_5^{13}$ single-pair image exclusion faces a union-bound expectation of $5^{13}(4/5)^{648} \approx 10^{-54}$, and coordinate descent stalls at 13,090/71,256 violations.
 \end{enumerate}
