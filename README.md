@@ -1,5 +1,7 @@
 # `oqp35-ame`: Unconditional Lean 4 Pure-Kernel Rank Lower Bounds & Analytic MRRW-1 Asymptotics for OQP #35
 
+[[https://zenodo.org/badge/DOI/10.5281/zenodo.24738986.svg]](https://doi.org/10.5281/zenodo.24738986)
+
 Formalization and exact-arithmetic research repository targeting Google DeepMind's `formal-conjectures` **Open Quantum Problem #35** (Existence of Absolutely Maximally Entangled states $\mathrm{AME}(n, d)$, [Issue #3452](https://github.com/google-deepmind/formal-conjectures/issues/3452)) and extending [Pandya (arXiv:2611.17216v1)](https://arxiv.org/html/2611.17216v1).
 
 ## Key Contributions
