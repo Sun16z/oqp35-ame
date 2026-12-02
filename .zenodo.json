@@ -1,0 +1,21 @@
+{
+  "title": "oqp35-ame: Unconditional Lean 4 Pure-Kernel Rank Lower Bounds and Analytic MRRW-1 Asymptotics for OQP #35",
+  "description": "Unconditional Lean 4.37.0-rc1 pure-kernel formalization (18 theorems, zero sorry, zero native_decide, axioms restricted to [propext, Classical.choice, Quot.sound]) of exact rational Shadow LP rank lower bounds (N = 9..33), a parametric Delsarte-Krawtchouk rank bound, and a closed-form quaternary MRRW-1 asymptotic exponent (alpha* = 1 - H2(tau_0) - tau_0 log2(3) ~= 0.539249) for k-uniform qubit mixtures in all-cut AME(N, 2q) coupling, extending Pandya (arXiv:2611.17216v1).",
+  "creators": [
+    {
+      "name": "Hsieh, Chi-Hsien"
+    }
+  ],
+  "keywords": [
+    "Absolutely Maximally Entangled states",
+    "Open Quantum Problem 35",
+    "Lean 4",
+    "Formal Verification",
+    "Quantum Error-Correcting Codes",
+    "Shadow Inequalities",
+    "Krawtchouk Polynomials",
+    "MRRW Bound"
+  ],
+  "upload_type": "software",
+  "access_right": "open"
+}
