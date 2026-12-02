@@ -1,6 +1,6 @@
 {
-  "title": "oqp35-ame: Unconditional Lean 4 Pure-Kernel Rank Lower Bounds and Analytic MRRW-1 Asymptotics for OQP #35",
-  "description": "Unconditional Lean 4.37.0-rc1 pure-kernel formalization (18 theorems, zero sorry, zero native_decide, axioms restricted to [propext, Classical.choice, Quot.sound]) of exact rational Shadow LP rank lower bounds (N = 9..33), a parametric Delsarte-Krawtchouk rank bound, and a closed-form quaternary MRRW-1 asymptotic exponent (alpha* = 1 - H2(tau_0) - tau_0 log2(3) ~= 0.539249) for k-uniform qubit mixtures in all-cut AME(N, 2q) coupling, extending Pandya (arXiv:2611.17216v1).",
+  "title": "oqp35-ame: Lean 4 Pure-Kernel Rank Lower Bounds and Delsarte/MRRW-1 Asymptotics for OQP #35",
+  "description": "Lean 4.37.0-rc1 pure-kernel formalization (18 theorems, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]) under the linear UniformRankSystem hypotheses of Pandya (arXiv:2611.17216v1, App. F.2): exact rational Shadow LP rank lower bounds (N = 9..33), the parametric Delsarte reduction mu_N >= 2^N / A_4^{LP}(N, k+1), zero-shadow MRRW-1 certificates at N = 25, 33, and the closed-form quaternary MRRW-1 asymptotic exponent alpha* = 1 - H2(tau_0) - tau_0 log2(3) ~= 0.539249.",
   "creators": [
     {
       "name": "Hsieh, Chi-Hsien"

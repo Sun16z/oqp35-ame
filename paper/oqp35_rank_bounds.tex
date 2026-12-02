@@ -9,7 +9,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Improved Exponential Rank Lower Bounds for $k$-Uniform Qubit Mixtures\\
+\title{Delsarte--MRRW-1 Rank Lower Bounds for $k$-Uniform Qubit Mixtures\\
 and Pure-Kernel Lean~4 Verification for All-Cut AME Coupling}
 \author{Chi-Hsien Hsieh (Justin)}
 \date{December 2026}
@@ -21,10 +21,10 @@ and Pure-Kernel Lean~4 Verification for All-Cut AME Coupling}
 Let $\mu_N$ denote the minimum rank of an arbitrary-spectrum $k$-uniform $N$-qubit density matrix for odd $N = 2k + 1$.
 By Pandya's all-cut coupling criterion (arXiv:2611.17216v1, Theorem~II.6), an $\mathrm{AME}(N, 2q)$ state exists via all-cut coupling for an odd prime power $q \ge N$ if and only if $\mu_N \le q$.
 Pandya proved finite rank lower bounds for $N \in \{9, 13, 15, 17\}$ via Shadow linear programming (Proposition~II.7) and an asymptotic packing bound $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - \frac{1}{2}\log_2 3 \approx 0.207519$ (Proposition~G.1).
-We establish three quantitative improvements:
+We establish three refinements:
 (i) an exact \emph{$R$-Decoupling Identity} for the complementary purification constraints $D_s^{\mathrm{c}} \ge 0$, which decouples the rank $R$ from the dual Shadow LP and extends exact rational Farkas bounds to $N = 9, 11, \dots, 33$ (full LP, up to $\mu_{33} \ge 859$) and $N = 37, 41$ (canonical basis, up to $\mu_{41} \ge 5281$);
-(ii) an elementary three-line \emph{Delsarte--Krawtchouk Rank Bound} $\mu_N \ge 2^N d_0 / F(0)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ and $R b_0 \ge 1$ (without Rains shadow inequalities), which combined with the quaternary MRRW-1 Christoffel--Darboux kernel of Aaltonen (1990) and McEliece--Rodemich--Rumsey--Welch (1977) improves the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$, exceeding Pandya's packing exponent by a factor of $2.5986$; and
-(iii) a pure-kernel Lean~4.37.0-rc1 formalization of 18 theorems (all 13 finite Farkas bounds $N = 9..33$, the parametric Delsarte bound, and zero-shadow MRRW-1 certificates at $N = 25, 33$) verified directly from the linear \texttt{UniformRankSystem} axioms of Pandya (App.~F.2) with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms restricted strictly to \texttt{[propext, Classical.choice, Quot.sound]}.
+(ii) the direct Delsarte reduction $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ and $R b_0 \ge 1$ (without Rains shadow inequalities), which shows that Pandya's Proposition~G.1 corresponds to the quaternary Hamming bound ($\frac{1}{2}\log_2 3 \approx 0.792481$), while replacing it with the quaternary MRRW-1 bound of Aaltonen (1990) and McEliece--Rodemich--Rumsey--Welch (1977) ($\approx 0.460751$) raises the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$; and
+(iii) a pure-kernel Lean~4.37.0-rc1 formalization of 18 theorems (all 13 finite Farkas bounds $N = 9..33$, the parametric Delsarte bound, and zero-shadow MRRW-1 certificates at $N = 25, 33$) verified directly from the linear \texttt{UniformRankSystem} hypotheses of Pandya (App.~F.2) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 We also document exact algebraic and combinatorial barriers encountered when attempting shared-cancellation constructions of open $\mathrm{AME}(10, 6)$ and $\mathrm{AME}(13, 10)$.
 \end{abstract}
 
@@ -83,24 +83,32 @@ Since $a_1 = \dots = a_k = 0$ and $a_0 = 1$, only the $r = 0$ term survives in $
 \]
 \end{proof}
 
-\section{Analytic Delsarte--MRRW-1 Asymptotic Lower Bound}
+\section{Reduction to Classical Quaternary Delsarte LP and MRRW-1 Bound}
 Setting $s = N$ in~\eqref{eq:dc-decoupled} recovers the trace-purity bound $R b_0 = 2^{-N} R \sum_{r=0}^N a_r \ge 1$ (which also equals $D_0 \ge 0$).
-Combining $R b_0 \ge 1$ with MacWilliams nonnegativity $b_j \ge 0$ alone yields a three-line polynomial method that requires no Rains shadow inequalities.
+Observe that $(a_0, a_1, \dots, a_N)$ obeys the exact constraints of the classical quaternary Delsarte linear program for a code of length $N$ and minimum distance $k + 1$: $a_0 = 1$, $a_1 = \dots = a_k = 0$, $a_r \ge 0$, and $\sum_{r=0}^N K_j(r; N, 4) a_r = 2^N b_j \ge 0$ for all $j$.
+Denoting by $A_4^{\mathrm{LP}}(N, k+1)$ the optimal value of $\max \sum_{r=0}^N a_r$ subject to these classical Delsarte constraints, we obtain an immediate reduction:
 
-\begin{theorem}[Delsarte--Krawtchouk Rank Lower Bound]\label{thm:delsarte}
+\begin{proposition}[Delsarte--Krawtchouk Rank Reduction]\label{thm:delsarte}
 Let $(a_j)_{j=0}^N$ satisfy the \texttt{UniformRankSystem} hypotheses for $k$-uniform $N$-qubit density matrices of rank $R \ge 1$.
-Suppose $d_0, d_1, \dots, d_N \ge 0$ are rational (or real) coefficients whose Krawtchouk polynomial $F(r) := \sum_{j=0}^N d_j K_j(r; N, 4)$ satisfies $F(r) \le 0$ for all $k < r \le N$. Then
+For any nonnegative coefficients $d_0, d_1, \dots, d_N \ge 0$ whose Krawtchouk polynomial $F(r) := \sum_{j=0}^N d_j K_j(r; N, 4)$ satisfies $F(r) \le 0$ for all $k < r \le N$,
 \begin{equation}\label{eq:delsarte}
-2^N d_0 \le R \cdot F(0), \qquad\text{hence}\qquad \mu_N \ge \frac{2^N d_0}{F(0)}.
+2^N d_0 \le R \cdot F(0), \qquad\text{and consequently}\qquad \mu_N \ge \frac{2^N}{A_4^{\mathrm{LP}}(N, k+1)} \ge \frac{2^N d_0}{F(0)}.
 \end{equation}
-\end{theorem}
+\end{proposition}
 \begin{proof}
 Since $d_j \ge 0$ and $b_j \ge 0$ for all $j$, we have $d_0 b_0 \le \sum_{j=0}^N d_j b_j = 2^{-N} \sum_{r=0}^N F(r) a_r$.
 Because $a_0 = 1$, $a_1 = \dots = a_k = 0$, $a_r \ge 0$, and $F(r) \le 0$ for $r > k$, the sum is bounded above by $2^{-N} F(0)$.
-Multiplying by $2^N R$ and applying $R b_0 \ge 1$ yields $2^N d_0 \le 2^N d_0 (R b_0) \le R \cdot F(0)$.
+Multiplying by $2^N R$ and applying $R b_0 \ge 1$ yields $2^N d_0 \le 2^N d_0 (R b_0) \le R \cdot F(0)$, while $\sum_{r=0}^N a_r \le A_4^{\mathrm{LP}}(N, k+1)$ combined with $R \sum_{r=0}^N a_r \ge 2^N$ gives $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$.
 \end{proof}
 
-\begin{corollary}[Closed-Form Quaternary MRRW-1 Asymptotic Exponent]\label{cor:mrrw1}
+From this viewpoint, Pandya's packing bound (Proposition~G.1) corresponds precisely to bounding $A_4^{\mathrm{LP}}(N, k+1)$ by the quaternary Hamming (sphere-packing) bound at radius $\approx N/4$:
+\[
+\frac{1}{N} \log_2 A_4^{\mathrm{Hamming}}(N, k+1) \longrightarrow 2 - H_2\!\left(\tfrac{1}{4}\right) - \tfrac{1}{4}\log_2 3 = \tfrac{1}{2}\log_2 3 \approx 0.792481,
+\]
+which yields $\liminf (\log_2 \mu_N)/N \ge 1 - \frac{1}{2}\log_2 3 \approx 0.207519$.
+Replacing the Hamming bound inside the same Delsarte LP by the quaternary MRRW-1 (first linear programming) bound sharpens the exponent directly:
+
+\begin{corollary}[Quaternary MRRW-1 Asymptotic Exponent]\label{cor:mrrw1}
 Let $\tau_0 := \frac{2 - \sqrt{3}}{4} \approx 0.066987298108$ be the unique root in $(0, 1/2)$ of $\gamma_4(\tau) := \frac{3}{4} - \frac{1}{2}\tau - \frac{1}{2}\sqrt{3\tau(1-\tau)} = \frac{1}{2}$.
 Then
 \begin{equation}\label{eq:mrrw1-exp}
@@ -108,36 +116,35 @@ Then
 \;\ge\; \alpha^* := 1 - H_2(\tau_0) - \tau_0 \log_2 3 \;\approx\; 0.539248741809,
 \end{equation}
 where $H_2(x) = -x\log_2 x - (1-x)\log_2(1-x)$.
-This improves Pandya's packing exponent $1 - \frac{1}{2}\log_2 3 \approx 0.207518749639$ by a factor of $2.598554$.
 \end{corollary}
 \begin{proof}[Proof sketch (via MRRW-1 / Aaltonen)]
-For any integer $1 \le t \le k$ and any real $a$ lying strictly between the smallest roots $x_1(t) < a < x_1(t-1)$ of $K_t(\cdot; N, 4)$ and $K_{t-1}(\cdot; N, 4)$ with $a \le k + 1$, define the quaternary Christoffel--Darboux kernel
-\[
-Q(r) := \frac{\bigl(K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)\bigr)^2}{a - r}
-= \underbrace{\frac{K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)}{a - r}}_{P_1(r)}
-  \cdot \underbrace{\bigl(K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)\bigr)}_{P_2(r)}.
-\]
-We verify the three conditions of Theorem~\ref{thm:delsarte}:
+For any integer $1 \le t \le k$ and any real $a$ lying strictly between the smallest roots $x_1(t) < a < x_1(t-1)$ of $K_t(\cdot; N, 4)$ and $K_{t-1}(\cdot; N, 4)$ with $a < k + 1$, define the quaternary Christoffel--Darboux kernel $Q(r) := P_1(r)\, P_2(r)$, where
+\begin{align*}
+P_1(r) &:= \frac{K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)}{a - r}, &
+P_2(r) &:= K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a).
+\end{align*}
+We verify the three conditions of Proposition~\ref{thm:delsarte}:
 \begin{enumerate}
   \item[(a)] \emph{Nonnegative Krawtchouk coefficients $d_j \ge 0$}: Since $x_1(t) < a < x_1(t-1)$ and the roots interlace, $K_i(a) > 0$ for all $0 \le i \le t-1$ while $K_t(a) < 0$.
   Hence $P_2(r) = K_{t-1}(a) K_t(r) + (-K_t(a)) K_{t-1}(r)$ has strictly positive Krawtchouk coefficients.
   By the Christoffel--Darboux identity for quaternary Krawtchouk polynomials (see~\cite{mrrw1977,aaltonen1990}), $P_1(r)$ is a positive multiple of $\sum_{i=0}^{t-1} \frac{K_i(a)}{3^i \binom{N}{i}} K_i(r)$, whose coefficients are likewise strictly positive.
   By the Krein nonnegativity of the Hamming association scheme $H(N, 4)$, the product $Q(r) = P_1(r) P_2(r) = \sum_{j=0}^{2t-1} d_j K_j(r)$ satisfies $d_j \ge 0$ for all $j$ and $d_0 > 0$.
-  \item[(b)] \emph{Tail nonpositivity $Q(r) \le 0$ for $r > k$}: Since the numerator of $Q(r)$ is a square and $a \le k + 1$, we have $a - r < 0$ (and hence $Q(r) \le 0$) for every integer $r \ge k + 1$ (taking $a < k + 1$ so the denominator never vanishes at $r = k + 1$).
+  \item[(b)] \emph{Tail nonpositivity $Q(r) \le 0$ for $r > k$}: Since $Q(r) = P_2(r)^2 / (a - r)$ has a nonnegative numerator and $a < k + 1$, we have $a - r < 0$ (and hence $Q(r) \le 0$) for every integer $r \ge k + 1$.
   \item[(c)] \emph{Asymptotics of $Q(0)/d_0$}: By the quaternary MRRW-1 asymptotic analysis of Aaltonen~\cite{aaltonen1990} (generalizing~\cite{mrrw1977} to $q = 4$), as $N \to \infty$ with $t/N \to \tau \in (0, 3/4)$, the smallest root satisfies $x_1(t; N, 4)/N \to \gamma_4(\tau)$ and the ratio obeys $\frac{1}{N}\log_2(Q(0)/d_0) \to H_2(\tau) + \tau\log_2 3$.
-  Choosing $t = \lceil \tau_0 N \rceil + \lceil c\sqrt{N} \rceil$ so that $x_1(t) < k + 1$ and $\tau \to \tau_0^+$ (where $\gamma_4(\tau_0) = 1/2$), Theorem~\ref{thm:delsarte} gives $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - H_2(\tau_0) - \tau_0 \log_2 3 = \alpha^*$. \qedhere
+  Choosing $t = \lceil \tau_0 N \rceil + \lceil c\sqrt{N} \rceil$ so that $x_1(t) < k + 1$ and $\tau \to \tau_0^+$ (where $\gamma_4(\tau_0) = 1/2$), Proposition~\ref{thm:delsarte} yields $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - H_2(\tau_0) - \tau_0 \log_2 3 = \alpha^*$. \qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[Relation to Ashikhmin--Litsyn (1999) and GV Upper Bound]
-Ashikhmin and Litsyn~\cite{ashikhmin1999} pioneered the application of quaternary Krawtchouk MRRW-1 polynomials to quantum Shor--Laflamme enumerators, obtaining linear programming \emph{upper bounds} on the dimension $K$ of quantum error-correcting codes $[[N, \log_2 K, d]]_2$.
-Here the same quaternary polynomial machinery operates in the dual direction: for a $k$-uniform mixed state $\rho$ (which need not be a code projector and imposes no distance constraint on $b_1, \dots, b_k$), Theorem~\ref{thm:delsarte} upper-bounds $\sum_{r=0}^N a_r = 2^N \mathrm{Tr}(\rho^2) \le F(0)/d_0$, and dividing $2^N$ by $\sum_r a_r$ converts this into a \emph{lower bound} on the minimum rank $\mu_N$.
-For comparison, a standard Gilbert--Varshamov counting argument over self-orthogonal additive $\mathbb{F}_4$ subgroups of minimum weight $> N/2$ (ball volume $V_4(N, N/2) \asymp 2^{N(1 + \frac{1}{2}\log_2 3)}$ inside $4^N = 2^{2N}$) yields $k$-uniform stabilizer projectors of dimension $r/N \approx 1 - \frac{1}{2}\log_2 3$ and hence rank $R = 2^{N-r}$ with $\limsup (\log_2 \mu_N)/N \le \frac{1}{2}\log_2 3 \approx 0.792481$, placing $\alpha^* \approx 0.539249$ cleanly within $[0.207519,\, 0.792481]$.
+\begin{remark}[Relation to Ashikhmin--Litsyn (1999), Stronger LP Bounds, and GV Upper Bound]
+Ashikhmin and Litsyn~\cite{ashikhmin1999} applied the same quaternary Krawtchouk LP framework to quantum Shor--Laflamme enumerators to derive upper bounds on the dimension $K$ of quantum error-correcting codes $[[N, \log_2 K, d]]_2$.
+In our setting, $(a_r)$ plays the exact role of a classical quaternary distance distribution of minimum distance $k + 1$, so Proposition~\ref{thm:delsarte} directly translates \emph{any} classical quaternary LP upper bound on $A_4^{\mathrm{LP}}(N, k+1)$ into a lower bound on $\mu_N$.
+In particular, substituting stronger quaternary LP bounds at $\delta = 1/2$ (such as Aaltonen's second LP bound~\cite{aaltonen1990}) into $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$ is a natural avenue to push the exponent beyond $\alpha^* \approx 0.539249$.
+On the upper-bound side, a Gilbert--Varshamov counting argument over self-orthogonal additive $\mathbb{F}_4$ stabilizer groups with minimum weight $> N/2$ (ball volume $V_4(N, N/2) \asymp 2^{N(1 + \frac{1}{2}\log_2 3)}$ inside $4^N = 2^{2N}$) yields stabilizer groups with $r \approx (1 - \frac{1}{2}\log_2 3) N$ independent generators, whose projectors have rank $R = 2^{N-r}$ and thus $\limsup (\log_2 \mu_N)/N \le \frac{1}{2}\log_2 3 \approx 0.792481$.
 \end{remark}
 
 \begin{remark}[Finite-$N$ Certificates and Floating-Point Compatibility]
-At moderate $N$, combining $Q(r)$ with Theorem~\ref{thm:r-decoupling} at $s < N$ yields exact rational zero-shadow certificates formalized in Lean~4: $\mu_{25} \ge 14$ ($t = 4, s = 18, a = 12867/1000$) and $\mu_{33} \ge 168$ ($t = 5, s = 22, a = 331/20$).
-Table~\ref{tab:mpmath} reports 60-digit floating-point \texttt{mpmath} evaluations of $2^N d_0 / Q(0)$ for $N \le 201$; the deficit $(\alpha^* - \frac{1}{N}\log_2 R_{\mathrm{lb}}) \cdot N$ grows sublinearly at $O(\sqrt{N})$ ($11.25$ to $23.71$ bits, or $1.67\sqrt{N}$ to $1.96\sqrt{N}$), which is numerically consistent with convergence to $\alpha^*$ (while exact machine-checked certificates are currently provided at $N = 25, 33$).
+At moderate $N$, combining $Q(r)$ with Theorem~\ref{thm:r-decoupling} at $s < N$ yields exact rational zero-shadow certificates verified in Lean~4: $\mu_{25} \ge 14$ ($t = 4, s = 18, a = 12867/1000$) and $\mu_{33} \ge 168$ ($t = 5, s = 22, a = 331/20$).
+Table~\ref{tab:mpmath} reports 60-digit floating-point \texttt{mpmath} evaluations of $2^N d_0 / Q(0)$ for $N \le 201$; the deficit $(\alpha^* - \frac{1}{N}\log_2 R_{\mathrm{lb}}) \cdot N$ grows sublinearly at $O(\sqrt{N})$ ($10.87$ to $23.71$ bits, or $1.67\sqrt{N}$ to $2.17\sqrt{N}$), which is numerically consistent with convergence to $\alpha^*$ (while exact machine-checked certificates are currently provided at $N = 25, 33$).
 \end{remark}
 
 \begin{table}[t]
@@ -169,7 +176,7 @@ $N$ & $k$ & Exact LP $R^*$ & $\mu_N \ge$ & Prop.~G.1 & Lean~4 Pure Kernel \\
 
 \begin{table}[t]
 \centering
-\caption{60-digit floating-point \texttt{mpmath} evaluations of $2^N d_0 / Q(0)$ (Theorem~\ref{thm:delsarte}), showing $O(\sqrt{N})$ deficit relative to $\alpha^* \approx 0.539249$ (exact Lean~4 certificates are at $N = 25, 33$).}
+\caption{60-digit floating-point \texttt{mpmath} evaluations of $2^N d_0 / Q(0)$ (Proposition~\ref{thm:delsarte}), showing $O(\sqrt{N})$ deficit relative to $\alpha^* \approx 0.539249$ (exact Lean~4 certificates are at $N = 25, 33$).}
 \label{tab:mpmath}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
@@ -185,11 +192,11 @@ $N$ & $t$ & $2^N d_0 / Q(0)$ & $\frac{1}{N}\log_2(2^N d_0 / Q(0))$ & Deficit $(\
 \end{table}
 
 \section{Pure-Kernel Lean~4.37.0-rc1 Verification}
-All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), Theorem~\ref{thm:delsarte}, and the zero-shadow MRRW-1 certificates at $N = 25, 33$ are formally verified in Lean~4.37.0-rc1 (Mathlib4) \emph{under the linear \texttt{UniformRankSystem} hypotheses of Pandya~\cite{pandya2026} (Appendix~F.2)}; deriving those linear inequalities themselves from Hilbert-space density matrices is not formalized in Lean, whereas all Krawtchouk, MacWilliams, Shadow, and Farkas algebraic reductions are proved completely inside the kernel:
+All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), Proposition~\ref{thm:delsarte}, and the zero-shadow MRRW-1 certificates at $N = 25, 33$ are formally verified in Lean~4.37.0-rc1 (Mathlib4) \emph{under the linear \texttt{UniformRankSystem} hypotheses of Pandya~\cite{pandya2026} (Appendix~F.2)}; deriving those linear inequalities themselves from Hilbert-space density matrices is not formalized in Lean, whereas all Krawtchouk, MacWilliams, Shadow, and Farkas algebraic reductions are proved completely inside the kernel:
 \begin{itemize}
   \item \texttt{Oqp35Ame/ShadowLpCore.lean} defines \texttt{fastChoose} (proved equal to \texttt{Nat.choose}), \texttt{krawtchouk4Int}, \texttt{macWilliams}, \texttt{shadowTransform}, \texttt{UniformRankSystem}, and the universal refutation theorem \texttt{false\_of\_farkas\_cert}.
   \item \texttt{Oqp35Ame/RankBoundsCert.lean} proves all 13 finite bounds $N = 9..33$ directly by kernel \texttt{decide} reduction on exact integer Farkas certificates.
-  \item \texttt{Oqp35Ame/MrrwBound.lean} proves the parametric Theorem~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}) and the zero-shadow MRRW-1 certificates \texttt{mrrw1\_zero\_shadow\_N25\_excludes\_R13} and \texttt{mrrw1\_zero\_shadow\_N33\_excludes\_R167}.
+  \item \texttt{Oqp35Ame/MrrwBound.lean} proves the parametric Proposition~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}) and the zero-shadow MRRW-1 certificates \texttt{mrrw1\_zero\_shadow\_N25\_excludes\_R13} and \texttt{mrrw1\_zero\_shadow\_N33\_excludes\_R167}.
   \item Automated auditing (\texttt{scripts/audit.sh} and \texttt{CheckAxioms.lean}) confirms zero occurrences of \texttt{sorry}, \texttt{native\_decide}, \texttt{admit}, or custom \texttt{axiom}, with all 18 exported theorems depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{itemize}
 
