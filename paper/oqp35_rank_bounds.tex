@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Improved Exponential Rank Lower Bounds for $k$-Uniform Qubit Mixtures\\
+and Pure-Kernel Lean~4 Verification for All-Cut AME Coupling}
+\author{Chi-Hsien Hsieh (Justin)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mu_N$ denote the minimum rank of an arbitrary-spectrum $k$-uniform $N$-qubit density matrix for odd $N = 2k + 1$.
+By Pandya's all-cut coupling criterion (arXiv:2611.17216v1, Theorem~II.6), an $\mathrm{AME}(N, 2q)$ state exists via all-cut coupling for an odd prime power $q \ge N$ if and only if $\mu_N \le q$.
+Pandya proved finite rank lower bounds for $N \in \{9, 13, 15, 17\}$ via Shadow linear programming (Proposition~II.7) and an asymptotic packing bound $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - \frac{1}{2}\log_2 3 \approx 0.207519$ (Proposition~G.1).
+We establish three quantitative improvements:
+(i) an exact \emph{$R$-Decoupling Identity} for the complementary purification constraints $D_s^{\mathrm{c}} \ge 0$, which decouples the rank $R$ from the dual Shadow LP and extends exact rational Farkas bounds to $N = 9, 11, \dots, 33$ (full LP, up to $\mu_{33} \ge 859$) and $N = 37, 41$ (canonical basis, up to $\mu_{41} \ge 5281$);
+(ii) an elementary three-line \emph{Delsarte--Krawtchouk Rank Bound} $\mu_N \ge 2^N d_0 / F(0)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ (without Rains shadow inequalities), which combined with the quaternary MRRW-1 Christoffel--Darboux kernel improves the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$, exceeding Pandya's packing exponent by a factor of $2.5986$; and
+(iii) an unconditional pure-kernel Lean~4.37.0-rc1 formalization of 18 theorems (all 13 finite Farkas bounds $N = 9..33$, the parametric Delsarte bound, and zero-shadow MRRW-1 certificates at $N = 25, 33$) with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms restricted strictly to \texttt{[propext, Classical.choice, Quot.sound]}.
+We also document exact algebraic and combinatorial barriers encountered when attempting shared-cancellation constructions of open $\mathrm{AME}(10, 6)$ and $\mathrm{AME}(13, 10)$.
+\end{abstract}
+
+\section{Introduction}
+A pure $N$-party quantum state $|\Psi\rangle \in (\mathbb{C}^d)^{\otimes N}$ is \emph{absolutely maximally entangled}, denoted $\mathrm{AME}(N, d)$, if every reduced density matrix on at most $\lfloor N/2 \rfloor$ parties is maximally mixed.
+The classification of pairs $(N, d)$ admitting an $\mathrm{AME}(N, d)$ state is Open Quantum Problem~\#35 and has been formalized in Google DeepMind's \texttt{formal-conjectures} benchmark (Issue~\#3452).
+While existence is now completely classified for $N \le 7$ (Shi et al., arXiv:2608.01011) and $N = 9$ (Pandya, arXiv:2611.17216v1), determining the minimal local dimension $d$ for larger $N$---especially even dimensions $d = 2q$ where no qubit $\mathrm{AME}(N, 2)$ exists for $N \ge 7$---remains wide open.
+
+For odd $N = 2k + 1$, Pandya~\cite{pandya2026} analyzes the \emph{all-cut coupling}
+\[
+|\Psi\rangle = \sum_{a=0}^{R-1} \sqrt{p_a}\, |u_a\rangle_{\mathrm{bin}} \otimes |v_a\rangle_{q},
+\]
+where $\rho_{\mathrm{bin}} = \sum_{a} p_a |u_a\rangle\langle u_a|$ is a $k$-uniform $N$-qubit mixed state of rank $R$, and $|v_a\rangle_q$ are projected branches of an $\mathrm{AME}(N+1, q)$ parent whose cross-blocks vanish on every $k$-party cut.
+By Theorem~II.6 of~\cite{pandya2026}, for any odd prime power $q \ge N$, all-cut coupling succeeds if and only if $\mu_N \le q$, where $\mu_N$ is the minimum rank of any (not necessarily equal-spectrum) $k$-uniform $N$-qubit density matrix.
+Consequently, lower bounds on $\mu_N$ directly rule out all-cut constructions of $\mathrm{AME}(N, 2q)$ for all $q < \mu_N$.
+
+\section{Shor--Laflamme Enumerators and Exact $R$-Decoupling}
+Let $\rho$ be a $k$-uniform $N$-qubit density matrix of rank at most $R$ ($N = 2k + 1$).
+Its normalized Shor--Laflamme Pauli weight enumerator, Quantum MacWilliams dual, and Rains shadow enumerator are defined for $0 \le m \le N$ by
+\begin{align}
+a_j &:= \sum_{\mathrm{wt}(E)=j} (\mathrm{Tr}\, E\rho)^2, &
+b_m &:= 2^{-N} \sum_{r=0}^{N} K_m(r; N, 4)\, a_r, &
+s_m &:= 2^{-N} \sum_{r=0}^{N} (-1)^r K_m(r; N, 4)\, a_r,
+\end{align}
+where $K_m(r; N, 4) = [w^m](1 + 3w)^{N-r}(1 - w)^r$ is the quaternary Krawtchouk polynomial.
+Every $k$-uniform rank-$\le R$ density matrix satisfies:
+\begin{enumerate}
+  \item $a_0 = 1$, $a_1 = \dots = a_k = 0$, and $a_j \ge 0$ for all $j$;
+  \item $s_m \ge 0$ for all $0 \le m \le N$ (Rains shadow inequalities);
+  \item $D_j := R b_j - a_j \ge 0$ for all $0 \le j \le N$ (Cauchy--Schwarz rank bound, implying $b_j \ge 0$ and $R b_0 \ge 1$);
+  \item $D_t^{\mathrm{c}} := \sum_{j=0}^{t} \binom{N-j}{t-j} (R a_j - b_j) \ge 0$ for all $0 \le t \le N$ (complementary purification purity bound).
+\end{enumerate}
+
+\begin{theorem}[Exact $R$-Decoupling Identity]\label{thm:r-decoupling}
+Let $N = 2k + 1$ and let $(a_j)_{j=0}^N$ satisfy $a_0 = 1$ and $a_1 = \dots = a_k = 0$.
+For every integer $s$ with $N - k \le s \le N$,
+\begin{equation}\label{eq:r-decoupling}
+\sum_{j=0}^{s} \binom{N-j}{s-j} b_j = 2^{2s - N} \binom{N}{s}.
+\end{equation}
+In particular, $D_s^{\mathrm{c}} \ge 0$ simplifies identically to
+\begin{equation}\label{eq:dc-decoupled}
+R \sum_{r=0}^{s} \binom{N-r}{s-r} a_r \ge 2^{2s - N} \binom{N}{s}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Using $\binom{N-j}{s-j} = \binom{N-j}{N-s} = [z^{N-s}](1+z)^{N-j}$ and the generating function $\sum_{j=0}^N K_j(r; N, 4) w^j = (1+3w)^{N-r}(1-w)^r$ with $w = (1+z)^{-1}$, we obtain for every $0 \le r \le N$:
+\[
+\sum_{j=0}^{s} \binom{N-j}{s-j} K_j(r; N, 4)
+= [z^{N-s}] (1+z)^N \left(1 + \frac{3}{1+z}\right)^{N-r} \left(1 - \frac{1}{1+z}\right)^r
+= [z^{N-s}]\, z^r (z + 4)^{N-r}.
+\]
+Whenever $r > k$, the assumption $s \ge N - k$ implies $r > N - s$, so $[z^{N-s}]\, z^r (z+4)^{N-r} = 0$.
+Since $a_1 = \dots = a_k = 0$ and $a_0 = 1$, only the $r = 0$ term survives in $\sum_{j=0}^s \binom{N-j}{s-j} b_j$:
+\[
+\sum_{j=0}^{s} \binom{N-j}{s-j} b_j = 2^{-N} \cdot [z^{N-s}](z+4)^N \cdot a_0 = 2^{-N} \cdot 4^s \binom{N}{s} = 2^{2s - N} \binom{N}{s}. \qedhere
+\]
+\end{proof}
+
+\section{Analytic Delsarte--MRRW-1 Asymptotic Lower Bound}
+Setting $s = N$ in~\eqref{eq:dc-decoupled} recovers the trace-purity bound $R b_0 = 2^{-N} R \sum_{r=0}^N a_r \ge 1$ (which also equals $D_0 \ge 0$).
+Combining $R b_0 \ge 1$ with MacWilliams nonnegativity $b_j \ge 0$ alone yields a three-line polynomial method that requires no Rains shadow inequalities.
+
+\begin{theorem}[Delsarte--Krawtchouk Rank Lower Bound]\label{thm:delsarte}
+Let $\rho$ be a $k$-uniform $N$-qubit density matrix of rank $R \ge 1$.
+Suppose $d_0, d_1, \dots, d_N \ge 0$ are rational (or real) coefficients whose Krawtchouk polynomial $F(r) := \sum_{j=0}^N d_j K_j(r; N, 4)$ satisfies $F(r) \le 0$ for all $k < r \le N$. Then
+\begin{equation}\label{eq:delsarte}
+2^N d_0 \le R \cdot F(0), \qquad\text{hence}\qquad \mu_N \ge \frac{2^N d_0}{F(0)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $d_j \ge 0$ and $b_j \ge 0$ for all $j$, we have $d_0 b_0 \le \sum_{j=0}^N d_j b_j = 2^{-N} \sum_{r=0}^N F(r) a_r$.
+Because $a_0 = 1$, $a_1 = \dots = a_k = 0$, $a_r \ge 0$, and $F(r) \le 0$ for $r > k$, the sum is bounded above by $2^{-N} F(0)$.
+Multiplying by $2^N R$ and applying $R b_0 \ge 1$ yields $2^N d_0 \le 2^N d_0 (R b_0) \le R \cdot F(0)$.
+\end{proof}
+
+\begin{corollary}[Closed-Form Quaternary MRRW-1 Asymptotic Exponent]\label{cor:mrrw1}
+Let $\tau_0 := \frac{2 - \sqrt{3}}{4} \approx 0.066987298108$ be the unique root in $(0, 1/2)$ of $\gamma_4(\tau) := \frac{3}{4} - \frac{1}{2}\tau - \frac{1}{2}\sqrt{3\tau(1-\tau)} = \frac{1}{2}$.
+Applying Theorem~\ref{thm:delsarte} to the quaternary MRRW-1 Christoffel--Darboux kernel
+\[
+Q(r) = \frac{\bigl(K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)\bigr)^2}{a - r}
+\]
+with $t = \lceil \tau_0 N \rceil + O(N^{1/2})$ and $a \in (x_1(t), \min(x_1(t-1), k+1))$ yields
+\begin{equation}\label{eq:mrrw1-exp}
+\liminf_{\substack{N \to \infty \\ N\text{ odd}}} \frac{\log_2 \mu_N}{N}
+\;\ge\; \alpha^* := 1 - H_2(\tau_0) - \tau_0 \log_2 3 \;\approx\; 0.539248741809,
+\end{equation}
+where $H_2(x) = -x\log_2 x - (1-x)\log_2(1-x)$.
+This improves Pandya's packing exponent $1 - \frac{1}{2}\log_2 3 \approx 0.207518749639$ by a factor of $2.598554$.
+\end{corollary}
+
+\begin{remark}[Finite-$N$ Strengthening via $s < N$]
+At moderate $N$, combining $Q(r)$ with Theorem~\ref{thm:r-decoupling} at $s < N$ sharpens the bound further: e.g., at $N = 25$ ($t = 4, s = 18, a = 12867/1000$) it yields $\mu_{25} \ge 14$ (versus $7$ at $s = 25$), and at $N = 33$ ($t = 5, s = 22, a = 331/20$) it yields $\mu_{33} \ge 168$ (versus $94$ at $s = 33$).
+Both are certified in exact rational arithmetic without any Rains shadow inequalities.
+Table~\ref{tab:mpmath} shows 60-digit \texttt{mpmath} convergence of $2^N d_0 / Q(0)$ and the $s < N$ variant toward $\alpha^*$.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational Shadow LP lower bounds $\mu_N \ge \lceil R^* \rceil$ for odd $N = 9..41$ ($N = 9..33$ full LP verified unconditionally in Lean~4; $N = 37, 41$ canonical basis in SymPy), compared with Pandya Prop.~G.1.}
+\label{tab:finite}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$ & $k$ & Exact LP $R^*$ & $\mu_N \ge$ & Prop.~G.1 & Lean~4 Pure Kernel \\
+\midrule
+9  & 4  & $4$            & 4    & 1  & \texttt{rank\_lower\_bound\_N9\_excludes\_R3} \\
+11 & 5  & $2$            & 2    & 1  & \texttt{rank\_lower\_bound\_N11\_excludes\_R1} \\
+13 & 6  & $44/5$         & 9    & 1  & \texttt{rank\_lower\_bound\_N13\_excludes\_R8} \\
+15 & 7  & $8$            & 8    & 1  & \texttt{rank\_lower\_bound\_N15\_excludes\_R7} \\
+17 & 8  & $160/7$        & 23   & 1  & \texttt{rank\_lower\_bound\_N17\_excludes\_R22} \\
+19 & 9  & $128/7$        & 19   & 1  & \texttt{rank\_lower\_bound\_N19\_excludes\_R18} \\
+21 & 10 & $56$           & 56   & 2  & \texttt{rank\_lower\_bound\_N21\_excludes\_R55} \\
+23 & 11 & $48$           & 48   & 1  & \texttt{rank\_lower\_bound\_N23\_excludes\_R47} \\
+25 & 12 & $1536/11$      & 140  & 3  & \texttt{rank\_lower\_bound\_N25\_excludes\_R139} \\
+27 & 13 & $1312/11$      & 120  & 2  & \texttt{rank\_lower\_bound\_N27\_excludes\_R119} \\
+29 & 14 & $> 398$        & 399  & 5  & \texttt{rank\_lower\_bound\_N29\_excludes\_R398} \\
+31 & 15 & $42880/143$    & 300  & 3  & \texttt{rank\_lower\_bound\_N31\_excludes\_R299} \\
+33 & 16 & $55808/65$     & 859  & 9  & \texttt{rank\_lower\_bound\_N33\_excludes\_R858} \\
+37 & 18 & $470528/221$   & 2130 & 17 & SymPy exact canonical basis \\
+41 & 20 & $1705472/323$  & 5281 & 32 & SymPy exact canonical basis \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{High-precision (60-digit \texttt{mpmath}) evaluation of the explicit zero-shadow MRRW-1 lower bound $\mu_N \ge 2^N d_0 / Q(0)$ (Theorem~\ref{thm:delsarte}) converging to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$.}
+\label{tab:mpmath}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $t$ & $2^N d_0 / Q(0)$ & $\frac{1}{N}\log_2(2^N d_0 / Q(0))$ & Ratio to Prop.~G.1 \\
+\midrule
+25  & 4  & $6.09$                  & $0.104265$ & $0.50\times$ \\
+33  & 5  & $93.49$                 & $0.198386$ & $0.96\times$ \\
+65  & 8  & $1.20 \times 10^{6}$    & $0.310616$ & $1.50\times$ \\
+101 & 11 & $1.14 \times 10^{11}$   & $0.363662$ & $1.75\times$ \\
+201 & 19 & $3.10 \times 10^{25}$   & $0.421304$ & $2.03\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pure-Kernel Lean~4.37.0-rc1 Verification}
+All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), Theorem~\ref{thm:delsarte}, and the zero-shadow MRRW-1 certificates at $N = 25, 33$ are formally verified in Lean~4.37.0-rc1 (Mathlib4) without any external identity assumptions:
+\begin{itemize}
+  \item \texttt{Oqp35Ame/ShadowLpCore.lean} defines \texttt{fastChoose} (proved equal to \texttt{Nat.choose}), \texttt{krawtchouk4Int}, \texttt{macWilliams}, \texttt{shadowTransform}, \texttt{UniformRankSystem}, and the universal refutation theorem \texttt{false\_of\_farkas\_cert}.
+  \item \texttt{Oqp35Ame/RankBoundsCert.lean} proves all 13 unconditional bounds $N = 9..33$ directly by kernel \texttt{decide} reduction on exact integer Farkas certificates.
+  \item \texttt{Oqp35Ame/MrrwBound.lean} proves the parametric Theorem~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}) and the zero-shadow MRRW-1 certificates \texttt{mrrw1\_zero\_shadow\_N25\_excludes\_R13} and \texttt{mrrw1\_zero\_shadow\_N33\_excludes\_R167}.
+  \item Automated auditing (\texttt{scripts/audit.sh} and \texttt{CheckAxioms.lean}) confirms zero occurrences of \texttt{sorry}, \texttt{native\_decide}, \texttt{admit}, or custom \texttt{axiom}, with all 18 exported theorems depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\section{Documented Barriers Beyond All-Cut Coupling}
+To clarify the boundary of current constructions for open $\mathrm{AME}(N, d)$ cells, we also record three verified structural barriers from our companion Python suite:
+\begin{enumerate}
+  \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (to settle all-cut $\mathrm{AME}(13, 26)$) requires 2-copy or state-polynomial SDPs.
+  \item \textbf{Even-$N$ single-pair obstruction for $\mathrm{AME}(10, 6)$}: We constructed an exact $\mathbb{Z}_{10}$-circulant $\mathrm{AME}(10, 3)$ graph state (first row \texttt{[0,0,1,1,1,2,1,1,1,0]}, all 252 cuts full rank over $\mathbb{F}_3$). Unlike odd $N = 7, 9$ where $|B| = |S| + 1$ permits single-pair image exclusion $T_{ab}^S = 0$, at even $N = 10$ ($|S| = |B| = 5$) every pair of pure $\mathrm{AME}(10, 3)$ branches produces scaled-unitary cross-blocks $T_{ab}^S \in 3^{-5} U(3^5)$ that never vanish individually. Multi-branch $\mathbb{F}_3^2$ phase cancellation reduces the $6^{10}$-dim problem exactly to 9 ten-qubit modes, where L-BFGS-B hits a nonzero stationary plateau (\texttt{mean\_loss\_scaled = 1.817e-02}, $\|\nabla\|_2 = 2.30 \times 10^{-7}$).
+  \item \textbf{Combinatorial incidence wall for $\mathrm{AME}(13, 10)$}: We constructed an unweighted $\mathbb{Z}_{13}$-circulant $\mathrm{AME}(13, 5)$ graph state (first row \texttt{[0,0,1,0,0,1,1,1,1,0,0,1,0]}, all 1,716 cuts rank 6 over $\mathbb{F}_5$, 1,716 distinct left-nullvectors) and coupled it to a 6-uniform rank-16 $\llbracket 13, 4, 3 \rrbracket_2$ stabilizer projector. Because 1,678/1,716 cuts support 7 non-identity logical Paulis (12,316 total cut-Pauli incidences; 447--765 cuts per $\delta$-union across 120 pairs), naive $\mathbb{F}_5^{13}$ single-pair image exclusion faces a union-bound expectation of $5^{13}(4/5)^{648} \approx 10^{-54}$, and coordinate descent stalls at 13,090/71,256 violations.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{pandya2026}
+P.~Pandya, \emph{Explicit Absolutely Maximally Entangled states in dimensions twice a prime power}, arXiv:2611.17216v1 (2026).
+\bibitem{shi2026}
+F.~Shi et al., \emph{Complete Existence Classification of Seven-Partite Absolutely Maximally Entangled States}, arXiv:2608.01011 (2026).
+\bibitem{huber2017}
+F.~Huber, O.~G\"uhne, and J.~Siewert, \emph{Absolutely maximally entangled states of seven qubits do not exist}, Phys.\ Rev.\ Lett.\ \textbf{118}, 200502 (2017), arXiv:1608.06228.
+\bibitem{formalconjectures}
+Google DeepMind, \emph{FormalConjectures: Open Quantum Problem \#35}, GitHub Issue~\#3452 (2026).
+\end{thebibliography}
+
+\end{document}

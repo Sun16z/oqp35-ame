@@ -16,3 +16,6 @@ import Oqp35Ame
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N29_excludes_R398
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N31_excludes_R299
 #print axioms Oqp35Ame.RankBoundsCert.rank_lower_bound_N33_excludes_R858
+#print axioms Oqp35Ame.MrrwBound.delsarte_rank_lower_bound
+#print axioms Oqp35Ame.MrrwBound.mrrw1_zero_shadow_N25_excludes_R13
+#print axioms Oqp35Ame.MrrwBound.mrrw1_zero_shadow_N33_excludes_R167
