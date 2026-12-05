@@ -19,3 +19,11 @@ import Oqp35Ame
 #print axioms Oqp35Ame.MrrwBound.delsarte_rank_lower_bound
 #print axioms Oqp35Ame.MrrwBound.mrrw1_zero_shadow_N25_excludes_R13
 #print axioms Oqp35Ame.MrrwBound.mrrw1_zero_shadow_N33_excludes_R167
+#print axioms Oqp35Ame.Ame13_26.G13_q_equiv
+#print axioms Oqp35Ame.Ame13_26.C13_q_equiv
+#print axioms Oqp35Ame.Ame13_26.B13_q_equiv
+#print axioms Oqp35Ame.Ame13_26.binary_phase_prod_eq_zero
+#print axioms Oqp35Ame.Ame13_26Cert.all_292_orbits_cert_ok
+#print axioms Oqp35Ame.Ame13_26Cert.all_1716_cuts_covered
+#print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_unit_norm
+#print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_is_ame
