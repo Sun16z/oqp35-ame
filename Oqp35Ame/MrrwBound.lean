@@ -1,4 +1,10 @@
-import Oqp35Ame.ShadowLpCore
+module
+
+public import Oqp35Ame.ShadowLpCore
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 
 /-!
 # Analytic Delsarte / Quaternary MRRW-1 Rank Lower Bounds (OQP #35)
@@ -18,6 +24,8 @@ import Oqp35Ame.ShadowLpCore
    R-Decoupling certificates for `N = 25` (`μ_25 ≥ 14`) and `N = 33` (`μ_33 ≥ 168`),
    strictly depending on `[propext, Classical.choice, Quot.sound]`.
 -/
+
+@[expose] public section
 
 namespace Oqp35Ame.MrrwBound
 

@@ -1,4 +1,7 @@
+module
+
 import Oqp35Ame
+import Solution
 
 /-! Unconditional pure-kernel audit: strictly `[propext, Classical.choice, Quot.sound]`. -/
 #print axioms Oqp35Ame.fastChoose_eq_choose
@@ -27,3 +30,16 @@ import Oqp35Ame
 #print axioms Oqp35Ame.Ame13_26Cert.all_1716_cuts_covered
 #print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_unit_norm
 #print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_is_ame
+#print axioms Oqp35Ame.ShadowLpReal.false_of_farkas_cert_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N13_excludes_R8_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N17_excludes_R22_real
+#print axioms Oqp35Ame.Ame13_26Official.pandyaOfficialState_isNormalized
+#print axioms Oqp35Ame.Ame13_26Official.pandyaOfficialState_isAME
+#print axioms Oqp35Ame.Ame13_26Official.pandya_ame13_26_exists
+#print axioms OpenQuantumProblem35.pandya_ame13_26_exists
+
+set_option pp.all true in
+#check OpenQuantumProblem35.ExistsAME
+
+set_option pp.all true in
+#check OpenQuantumProblem35.pandya_ame13_26_exists

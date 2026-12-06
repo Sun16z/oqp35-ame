@@ -1,10 +1,12 @@
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -17,6 +19,8 @@ transform `b_m`, and the Rains Shadow transform `s_m` directly inside Lean 4, an
 universal pure-kernel Farkas refutation theorem `false_of_farkas_cert` without any external
 identity hypothesis, placeholders, or compiler-trusted evaluation.
 -/
+
+@[expose] public section
 
 namespace Oqp35Ame
 

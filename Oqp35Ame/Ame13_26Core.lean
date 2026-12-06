@@ -1,8 +1,10 @@
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.List.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.List.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
@@ -21,6 +23,8 @@ proves their exact `Q`-equivariance under the order-6 quadratic residue subgroup
   3. `checkOrbitCert_leftInv` & `checkOrbitCert_nullvec`: Soundness of the pure-kernel
      `𝔽_13` left-inverse (`L * C_{T,A} = I_6`) and left-nullvector (`h * C_{T,A} = 0`, `h ≠ 0`).
 -/
+
+@[expose] public section
 
 namespace Oqp35Ame.Ame13_26
 

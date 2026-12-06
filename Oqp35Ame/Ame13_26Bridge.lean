@@ -1,12 +1,17 @@
-import Oqp35Ame.Ame13_26Core
-import Oqp35Ame.Ame13_26Cert
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Sort
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Oqp35Ame.Ame13_26Core
+public import Oqp35Ame.Ame13_26Cert
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # End-to-End Complex Hilbert-Space Proof of Pandya's `AME(13, 26)`
@@ -20,6 +25,8 @@ on `Fin 13 → Fin 2 × Fin 13`, proving:
   2. `pandya_ame13_26_is_ame`: For EVERY 6-subset `A : Finset (Fin 13)` with `A.card = 6`,
      the 6-party reduced density matrix `ρ_A` equals `(26^6)⁻¹ * I`.
 -/
+
+@[expose] public section
 
 namespace Oqp35Ame.Ame13_26Bridge
 
@@ -1174,18 +1181,28 @@ private lemma covered_of_strict_inc (a0 a1 a2 a3 a4 a5 : ℕ)
     orbitReps.any (fun rep => inQOrbit6 a0 a1 a2 a3 a4 a5 rep) = true := by
   have hcov := all_1716_cuts_covered
   unfold checkAll1716CutsCovered at hcov
-  have s0 := List.all_eq_true.mp hcov a0 (List.mem_range.mpr h0)
-  have s1 := List.all_eq_true.mp s0 a1 (List.mem_range.mpr h1)
+  have s0 := List.all_eq_true.mp hcov a0 (List.mem_range.mpr (by omega))
+  have s1 := List.all_eq_true.mp s0 a1 (List.mem_range.mpr (by omega))
   simp only [h01, ↓reduceIte] at s1
-  have s2 := List.all_eq_true.mp s1 a2 (List.mem_range.mpr h2)
+  have s2 := List.all_eq_true.mp s1 a2 (List.mem_range.mpr (by omega))
   simp only [h12, ↓reduceIte] at s2
-  have s3 := List.all_eq_true.mp s2 a3 (List.mem_range.mpr h3)
+  have s3 := List.all_eq_true.mp s2 a3 (List.mem_range.mpr (by omega))
   simp only [h23, ↓reduceIte] at s3
-  have s4 := List.all_eq_true.mp s3 a4 (List.mem_range.mpr h4)
+  have s4 := List.all_eq_true.mp s3 a4 (List.mem_range.mpr (by omega))
   simp only [h34, ↓reduceIte] at s4
   have s5 := List.all_eq_true.mp s4 a5 (List.mem_range.mpr h5)
   simp only [h45, ↓reduceIte] at s5
-  exact s5
+  unfold checkCutFast at s5
+  cases hlu : repBST.lookup (canonMask6 a0 a1 a2 a3 a4 a5) with
+  | none => simp [hlu] at s5
+  | some rep =>
+    simp only [hlu] at s5
+    have hmem_bst : rep ∈ repBST.toList := RepBST.lookup_mem hlu
+    have hcont : orbitRepsLit.contains rep = true :=
+      List.all_eq_true.mp repBST_subset rep hmem_bst
+    have hmem_lit : rep ∈ orbitRepsLit := List.contains_iff_mem.mp hcont
+    have hmem : rep ∈ orbitReps := orbitReps_eq_lit.symm ▸ hmem_lit
+    exact List.any_eq_true.mpr ⟨rep, hmem, s5⟩
 
 /-- Every 6-subset `A : Finset (Fin 13)` with `A.card = 6` satisfies `CutSatisfiesAme A`. -/
 theorem all_1716_cuts_satisfy_ame (A : Finset (Fin 13)) (hcard : A.card = 6) :

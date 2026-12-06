@@ -121,20 +121,26 @@ Then
 where $H_2(x) = -x\log_2 x - (1-x)\log_2(1-x)$.
 \end{corollary}
 \begin{proof}[Proof sketch (via MRRW-1 / Aaltonen 1979)]
-For any integer $1 \le t \le k$ and any real $a$ lying strictly between the smallest roots $x_1(t) < a < x_1(t-1)$ of $K_t(\cdot; N, 4)$ and $K_{t-1}(\cdot; N, 4)$ with $a < k + 1$, define the quaternary Christoffel--Darboux kernel $Q(r) := P_1(r)\, P_2(r)$, where
+Fix any small $\varepsilon > 0$ such that $\tau := \tau_0 + \varepsilon < 3/4$, and set $t_N := \lfloor \tau N \rfloor$.
+Because $\gamma_4$ is strictly decreasing on $(0, 3/4)$ with $\gamma_4(\tau_0) = 1/2$, we have $\gamma_4(\tau) < 1/2$.
+By the root-asymptotic theorem for quaternary Krawtchouk polynomials~\cite{aaltonen1979}, $x_1(t_N; N, 4)/N \to \gamma_4(\tau) < 1/2$ and $x_1(t_N - 1; N, 4)/N \to \gamma_4(\tau) < 1/2$ as $N \to \infty$.
+Hence for all sufficiently large odd $N = 2k + 1$, both smallest roots satisfy $x_1(t_N) < x_1(t_N - 1) < k + 1$.
+In particular, by the intermediate value theorem applied to $K_{t_N}(x) + K_{t_N - 1}(x)$ on $(x_1(t_N), x_1(t_N - 1))$ (where $K_{t_N} < 0 < K_{t_N - 1}$), there exists $a_N \in (x_1(t_N), x_1(t_N - 1))$ satisfying $K_{t_N}(a_N) = -K_{t_N - 1}(a_N) < 0$ and automatically $a_N < k + 1$.
+For this choice $(t, a) = (t_N, a_N)$, define the quaternary Christoffel--Darboux kernel $Q(r) := P_1(r)\, P_2(r)$, where
 \begin{align*}
 P_1(r) &:= \frac{K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a)}{a - r}, &
 P_2(r) &:= K_t(r) K_{t-1}(a) - K_{t-1}(r) K_t(a).
 \end{align*}
 We verify the three conditions of Proposition~\ref{thm:delsarte}:
 \begin{enumerate}
-  \item[(a)] \emph{Nonnegative Krawtchouk coefficients $d_j \ge 0$}: Since $x_1(t) < a < x_1(t-1)$ and the roots interlace, $K_i(a) > 0$ for all $0 \le i \le t-1$ while $K_t(a) < 0$.
-  Hence $P_2(r) = K_{t-1}(a) K_t(r) + (-K_t(a)) K_{t-1}(r)$ has strictly positive Krawtchouk coefficients.
+  \item[(a)] \emph{Nonnegative Krawtchouk coefficients $d_j \ge 0$}: Since $x_1(t) < a < x_1(t-1)$ and the roots interlace, $K_i(a) > 0$ for all $0 \le i \le t-1$ while $K_t(a) = -K_{t-1}(a) < 0$.
+  Hence $P_2(r) = K_{t-1}(a)(K_t(r) + K_{t-1}(r))$ has strictly positive Krawtchouk coefficients.
   By the Christoffel--Darboux identity for quaternary Krawtchouk polynomials (see~\cite{mrrw1977,aaltonen1979}), $P_1(r)$ is a positive multiple of $\sum_{i=0}^{t-1} \frac{K_i(a)}{3^i \binom{N}{i}} K_i(r)$, whose coefficients are likewise strictly positive.
   By the Krein nonnegativity of the Hamming association scheme $H(N, 4)$, the product $Q(r) = P_1(r) P_2(r) = \sum_{j=0}^{2t-1} d_j K_j(r)$ satisfies $d_j \ge 0$ for all $j$ and $d_0 > 0$.
   \item[(b)] \emph{Tail nonpositivity $Q(r) \le 0$ for $r > k$}: Since $Q(r) = P_2(r)^2 / (a - r)$ has a nonnegative numerator and $a < k + 1$, we have $a - r < 0$ (and hence $Q(r) \le 0$) for every integer $r \ge k + 1$.
-  \item[(c)] \emph{Asymptotics of $Q(0)/d_0$}: By the quaternary MRRW-1 (first LP) asymptotic analysis of Aaltonen~\cite{aaltonen1979} (generalizing~\cite{mrrw1977} to $q = 4$), as $N \to \infty$ with $t/N \to \tau \in (0, 3/4)$, the smallest root satisfies $x_1(t; N, 4)/N \to \gamma_4(\tau)$ and the ratio obeys $\frac{1}{N}\log_2(Q(0)/d_0) \to H_2(\tau) + \tau\log_2 3$.
-  Choosing $t = \lceil \tau_0 N \rceil + \lceil c\sqrt{N} \rceil$ so that $x_1(t) < k + 1$ and $\tau \to \tau_0^+$ (where $\gamma_4(\tau_0) = 1/2$), Proposition~\ref{thm:delsarte} yields $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - H_2(\tau_0) - \tau_0 \log_2 3 = \alpha^*$. \qedhere
+  \item[(c)] \emph{Asymptotics of $Q(0)/d_0$}: Under the balanced choice $K_t(a_N) = -K_{t-1}(a_N)$, the MRRW-1 / Aaltonen~\cite{aaltonen1979} asymptotic evaluation gives $\frac{1}{N}\log_2(Q(0)/d_0) \to H_2(\tau) + \tau\log_2 3$ as $N \to \infty$ for fixed $\tau = \tau_0 + \varepsilon$.
+  Proposition~\ref{thm:delsarte} therefore implies $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - H_2(\tau_0 + \varepsilon) - (\tau_0 + \varepsilon)\log_2 3$.
+  Letting $\varepsilon \downarrow 0$ by continuity of $H_2$ yields $\liminf_{N \to \infty} (\log_2 \mu_N)/N \ge 1 - H_2(\tau_0) - \tau_0 \log_2 3 = \alpha^*$. \qedhere
 \end{enumerate}
 \end{proof}
 

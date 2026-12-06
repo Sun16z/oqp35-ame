@@ -1,4 +1,6 @@
-import Oqp35Ame.ShadowLpCore
+module
+
+public import Oqp35Ame.ShadowLpCore
 
 /-!
 # Unconditional Pure-Kernel Farkas Rank Lower Bounds (N = 9..33)
@@ -8,6 +10,8 @@ Every theorem below is completely unconditional (`UniformRankSystem N k R → Fa
 verified directly from the Quantum MacWilliams and Rains Shadow transforms in the
 Lean 4 kernel without placeholders or compiler-trusted evaluation.
 -/
+
+@[expose] public section
 
 namespace Oqp35Ame.RankBoundsCert
 
