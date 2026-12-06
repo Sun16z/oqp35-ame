@@ -8,3 +8,5 @@ public import Oqp35Ame.Ame13_26Core
 public import Oqp35Ame.Ame13_26Cert
 public import Oqp35Ame.Ame13_26Bridge
 public import Oqp35Ame.Ame13_26Official
+public import Oqp35Ame.PauliAlgebra
+public import Oqp35Ame.DensityMatrixBridge

@@ -37,6 +37,13 @@ import Solution
 #print axioms Oqp35Ame.Ame13_26Official.pandyaOfficialState_isAME
 #print axioms Oqp35Ame.Ame13_26Official.pandya_ame13_26_exists
 #print axioms OpenQuantumProblem35.pandya_ame13_26_exists
+#print axioms Oqp35Ame.PauliAlgebra.sum_pauliSymp_eq_krawtchouk4Int
+#print axioms Oqp35Ame.DensityMatrixBridge.macWilliamsReal_eq_slB
+#print axioms Oqp35Ame.DensityMatrixBridge.diffDReal_nonneg
+#print axioms Oqp35Ame.DensityMatrixBridge.shadowTransformReal_nonneg
+#print axioms Oqp35Ame.DensityMatrixBridge.diffDcReal_nonneg
+#print axioms Oqp35Ame.DensityMatrixBridge.mu13_ge_9_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu17_ge_23_physical
 
 set_option pp.all true in
 #check OpenQuantumProblem35.ExistsAME
