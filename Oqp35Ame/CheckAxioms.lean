@@ -31,8 +31,19 @@ import Solution
 #print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_unit_norm
 #print axioms Oqp35Ame.Ame13_26Bridge.pandya_ame13_26_is_ame
 #print axioms Oqp35Ame.ShadowLpReal.false_of_farkas_cert_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N9_excludes_R3_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N11_excludes_R1_real
 #print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N13_excludes_R8_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N15_excludes_R7_real
 #print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N17_excludes_R22_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N19_excludes_R18_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N21_excludes_R55_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N23_excludes_R47_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N25_excludes_R139_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N27_excludes_R119_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N29_excludes_R398_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N31_excludes_R299_real
+#print axioms Oqp35Ame.ShadowLpReal.rank_lower_bound_N33_excludes_R858_real
 #print axioms Oqp35Ame.Ame13_26Official.pandyaOfficialState_isNormalized
 #print axioms Oqp35Ame.Ame13_26Official.pandyaOfficialState_isAME
 #print axioms Oqp35Ame.Ame13_26Official.pandya_ame13_26_exists
@@ -42,8 +53,19 @@ import Solution
 #print axioms Oqp35Ame.DensityMatrixBridge.diffDReal_nonneg
 #print axioms Oqp35Ame.DensityMatrixBridge.shadowTransformReal_nonneg
 #print axioms Oqp35Ame.DensityMatrixBridge.diffDcReal_nonneg
+#print axioms Oqp35Ame.DensityMatrixBridge.mu9_ge_4_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu11_ge_2_physical
 #print axioms Oqp35Ame.DensityMatrixBridge.mu13_ge_9_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu15_ge_8_physical
 #print axioms Oqp35Ame.DensityMatrixBridge.mu17_ge_23_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu19_ge_19_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu21_ge_56_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu23_ge_48_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu25_ge_140_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu27_ge_120_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu29_ge_399_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu31_ge_300_physical
+#print axioms Oqp35Ame.DensityMatrixBridge.mu33_ge_859_physical
 
 set_option pp.all true in
 #check OpenQuantumProblem35.ExistsAME

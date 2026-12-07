@@ -48,10 +48,10 @@ scope:
   not_formalized: >-
     Auxiliary modules in Oqp35Ame/ also contain pure-kernel Farkas certificates for mixed-state
     k-uniform rank lower bounds (UniformRankSystem / UniformRankSystemReal), the end-to-end
-    Hilbert-space density-matrix bridge (PauliAlgebra + DensityMatrixBridge, proving physical
-    mu_13 >= 9 and mu_17 >= 23), and a parametric Delsarte bound, which are outside the
-    Challenge/Solution Comparator target for this entry; only the asymptotic MRRW-1 limit
-    remains future work.
+    Hilbert-space density-matrix bridge (PauliAlgebra + DensityMatrixBridge, proving all 13
+    odd-N physical rank lower bounds from N = 9 to N = 33), and a parametric Delsarte bound,
+    which are outside the Challenge/Solution Comparator target for this entry; only the
+    asymptotic MRRW-1 limit remains future work.
 
 automation:
   methods:
@@ -70,7 +70,7 @@ automation:
 review:
   status: "author-reviewed"
   notes: >-
-    Audited locally with Lean 4.37.0-rc1 (`scripts/audit.sh` across 40 pure-kernel declarations),
+    Audited locally with Lean 4.37.0-rc1 (`scripts/audit.sh` across 62 pure-kernel declarations),
     `lake comparator --config=comparator.json` (Lean default kernel accepted the solution),
     and independent red-team review of statement fidelity against FormalConjectures 35.lean
     at commit a02411a24ac24b917c934f33e0f34837aa04e812.

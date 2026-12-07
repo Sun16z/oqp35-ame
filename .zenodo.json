@@ -1,6 +1,6 @@
 {
-  "title": "oqp35-ame: Lean 4 Pure-Kernel Rank Lower Bounds and Delsarte/MRRW-1 Asymptotics for OQP #35",
-  "description": "Lean 4.37.0-rc1 pure-kernel formalization (18 theorems, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]) under the linear UniformRankSystem hypotheses of Pandya (arXiv:2611.17216v1, App. F.2): exact rational Shadow LP rank lower bounds (N = 9..33), the parametric Delsarte reduction mu_N >= 2^N / A_4^{LP}(N, k+1), zero-shadow MRRW-1 certificates at N = 25, 33, and the closed-form quaternary MRRW-1 asymptotic exponent alpha* = 1 - H2(tau_0) - tau_0 log2(3) ~= 0.539249.",
+  "title": "oqp35-ame: Pure-Kernel Lean 4 Formalization of AME(13, 26) and End-to-End Physical Rank Lower Bounds for OQP #35",
+  "description": "Lean 4.37.0-rc1 pure-kernel formalization (62 unique audited declarations, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]): Palomar-ready official proof of OpenQuantumProblem35.ExistsAME 13 26 across all 292 Q-orbits (1,716 cuts), end-to-end Hilbert-space density-matrix bridge (PauliAlgebra + DensityMatrixBridge) proving all 13 odd-N (N = 9..33) unconditional physical rank lower bounds directly on complex density matrices rho = V V^dagger, parametric Delsarte reduction, zero-shadow MRRW-1 certificates at N = 25, 33, and the closed-form quaternary MRRW-1 asymptotic exponent alpha* = 1 - H2(tau_0) - tau_0 log2(3) ~= 0.539249.",
   "creators": [
     {
       "name": "Hsieh, Chi-Hsien"

@@ -25,8 +25,9 @@ directly to `Oqp35Ame.ShadowLpReal.UniformRankSystemReal N k R`:
       Rains shadow identity `s_m = ∑_{wt(P)=m} Tr(P ρ P (Y^{⊗N} ρᵀ Y^{⊗N})) ≥ 0`.
   - **B5** (`diffDcReal_nonneg`):
       Subset-purity identity `D_t^c = 2^t ∑_{|T|=t} (R Tr(ρ_T^2) - Tr(ρ_{Tᶜ}^2)) ≥ 0`.
-  - **B6** (`toUniformRankSystemReal`, `mu13_ge_9_physical`, `mu17_ge_23_physical`):
-      Unconditional end-to-end physical rank lower bounds directly in the Lean 4 kernel.
+  - **B6** (`toUniformRankSystemReal`, `mu9_ge_4_physical` .. `mu33_ge_859_physical`):
+      All 13 odd-N unconditional end-to-end physical rank lower bounds (N = 9..33)
+      directly in the Lean 4 kernel.
 -/
 
 @[expose] public section
@@ -1300,14 +1301,69 @@ noncomputable def toUniformRankSystemReal {N k R : ℕ}
   hD_nonneg := diffDReal_nonneg s
   hDc_nonneg := fun t ht => diffDcReal_nonneg s t ht
 
+/-- **End-to-End Physical Theorem (`μ_9 ≥ 4`)**:
+No 9-qubit 4-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 3` exists. -/
+theorem mu9_ge_4_physical (s : PhysicalRankState 9 3) (hunif : IsKUniform 4 s.rho) : False :=
+  rank_lower_bound_N9_excludes_R3_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_11 ≥ 2`)**:
+No 11-qubit 5-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 1` exists. -/
+theorem mu11_ge_2_physical (s : PhysicalRankState 11 1) (hunif : IsKUniform 5 s.rho) : False :=
+  rank_lower_bound_N11_excludes_R1_real (toUniformRankSystemReal s hunif)
+
 /-- **End-to-End Physical Theorem (`μ_13 ≥ 9`)**:
 No 13-qubit 6-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 8` exists. -/
 theorem mu13_ge_9_physical (s : PhysicalRankState 13 8) (hunif : IsKUniform 6 s.rho) : False :=
   rank_lower_bound_N13_excludes_R8_real (toUniformRankSystemReal s hunif)
 
+/-- **End-to-End Physical Theorem (`μ_15 ≥ 8`)**:
+No 15-qubit 7-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 7` exists. -/
+theorem mu15_ge_8_physical (s : PhysicalRankState 15 7) (hunif : IsKUniform 7 s.rho) : False :=
+  rank_lower_bound_N15_excludes_R7_real (toUniformRankSystemReal s hunif)
+
 /-- **End-to-End Physical Theorem (`μ_17 ≥ 23`)**:
 No 17-qubit 8-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 22` exists. -/
 theorem mu17_ge_23_physical (s : PhysicalRankState 17 22) (hunif : IsKUniform 8 s.rho) : False :=
   rank_lower_bound_N17_excludes_R22_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_19 ≥ 19`)**:
+No 19-qubit 9-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 18` exists. -/
+theorem mu19_ge_19_physical (s : PhysicalRankState 19 18) (hunif : IsKUniform 9 s.rho) : False :=
+  rank_lower_bound_N19_excludes_R18_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_21 ≥ 56`)**:
+No 21-qubit 10-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 55` exists. -/
+theorem mu21_ge_56_physical (s : PhysicalRankState 21 55) (hunif : IsKUniform 10 s.rho) : False :=
+  rank_lower_bound_N21_excludes_R55_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_23 ≥ 48`)**:
+No 23-qubit 11-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 47` exists. -/
+theorem mu23_ge_48_physical (s : PhysicalRankState 23 47) (hunif : IsKUniform 11 s.rho) : False :=
+  rank_lower_bound_N23_excludes_R47_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_25 ≥ 140`)**:
+No 25-qubit 12-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 139` exists. -/
+theorem mu25_ge_140_physical (s : PhysicalRankState 25 139) (hunif : IsKUniform 12 s.rho) : False :=
+  rank_lower_bound_N25_excludes_R139_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_27 ≥ 120`)**:
+No 27-qubit 13-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 119` exists. -/
+theorem mu27_ge_120_physical (s : PhysicalRankState 27 119) (hunif : IsKUniform 13 s.rho) : False :=
+  rank_lower_bound_N27_excludes_R119_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_29 ≥ 399`)**:
+No 29-qubit 14-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 398` exists. -/
+theorem mu29_ge_399_physical (s : PhysicalRankState 29 398) (hunif : IsKUniform 14 s.rho) : False :=
+  rank_lower_bound_N29_excludes_R398_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_31 ≥ 300`)**:
+No 31-qubit 15-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 299` exists. -/
+theorem mu31_ge_300_physical (s : PhysicalRankState 31 299) (hunif : IsKUniform 15 s.rho) : False :=
+  rank_lower_bound_N31_excludes_R299_real (toUniformRankSystemReal s hunif)
+
+/-- **End-to-End Physical Theorem (`μ_33 ≥ 859`)**:
+No 33-qubit 16-uniform physical density matrix `ρ = V * Vᴴ` of trace `1` and rank `≤ 858` exists. -/
+theorem mu33_ge_859_physical (s : PhysicalRankState 33 858) (hunif : IsKUniform 16 s.rho) : False :=
+  rank_lower_bound_N33_excludes_R858_real (toUniformRankSystemReal s hunif)
 
 end Oqp35Ame.DensityMatrixBridge

@@ -2,6 +2,16 @@
 
 All notable changes to `oqp35-ame` are documented in this file.
 
+## [v2.3.0] - 2026-12-07
+
+### Added
+- **`Oqp35Ame/ShadowLpReal.lean`**: Completed all 13 odd-$N$ ($N = 9, 11, \dots, 33$) real-valued pure-kernel Farkas refutation theorems (`rank_lower_bound_N9_excludes_R3_real` through `rank_lower_bound_N33_excludes_R858_real`).
+- **`Oqp35Ame/DensityMatrixBridge.lean`**: Lifted all remaining 11 odd-$N$ bounds to unconditional end-to-end physical density-matrix theorems (`mu9_ge_4_physical`, `mu11_ge_2_physical`, `mu15_ge_8_physical`, `mu19_ge_19_physical`, `mu21_ge_56_physical`, `mu23_ge_48_physical`, `mu25_ge_140_physical`, `mu27_ge_120_physical`, `mu29_ge_399_physical`, `mu31_ge_300_physical`, `mu33_ge_859_physical`), completing all 13 odd-$N$ physical bounds directly from `PhysicalRankState N R` ($\rho = V V^\dagger$, $\operatorname{Tr}\rho = 1$).
+- **`Oqp35Ame/CheckAxioms.lean`**: Extended pure-kernel axiom audit from 40 to **62 unique audited declarations** strictly within `[propext, Classical.choice, Quot.sound]`.
+
+### Changed
+- Synced `README.md`, `.zenodo.json`, and `formalization.yaml` to `v2.3.0`.
+
 ## [v2.2.0] - 2026-12-07
 
 ### Added
