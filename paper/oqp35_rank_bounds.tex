@@ -10,7 +10,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Delsarte--MRRW-1 Rank Lower Bounds for $k$-Uniform Qubit Mixtures and Pure-Kernel Lean~4 Verification for All-Cut AME Coupling}
+\title{Delsarte--MRRW-1 Rank Lower Bounds for $k$-Uniform Qubit Mixtures, Pure-Kernel Lean~4 Physical Verification, and $\mathrm{AME}(8,4)$ Multi-Copy SDP Closure}
 \author{Chi-Hsien Hsieh (Justin)}
 \date{December 2026}
 
@@ -21,11 +21,11 @@
 Let $\mu_N$ denote the minimum rank of an arbitrary-spectrum $k$-uniform $N$-qubit density matrix for odd $N = 2k + 1$.
 By Pandya's all-cut coupling criterion (arXiv:2611.17216v1, Theorem~II.6), an $\mathrm{AME}(N, 2q)$ state exists via all-cut coupling for an odd prime power $q \ge N$ if and only if $\mu_N \le q$.
 Pandya proved finite rank lower bounds for $N \in \{9, 13, 15, 17\}$ via Shadow linear programming (Proposition~II.7) and an asymptotic packing bound with exponent $1 - \tfrac{1}{2}\log_2 3 \approx 0.207519$ (Proposition~G.1).
-We establish three refinements:
+We establish four main results:
 (i) an exact \emph{$R$-Decoupling Identity} for the complementary purification constraints $D_s^{\mathrm{c}} \ge 0$, which decouples the rank $R$ from the dual Shadow LP and extends exact rational Farkas bounds to $N = 9, 11, \dots, 33$ (full LP, up to $\mu_{33} \ge 859$) and $N = 37, 41$ (canonical basis, up to $\mu_{41} \ge 5281$);
-(ii) the direct Delsarte reduction $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ and $R b_0 \ge 1$ (without Rains shadow inequalities), where Pandya's Proposition~G.1 has the same asymptotic exponent as the quaternary Hamming bound ($\frac{1}{2}\log_2 3 \approx 0.792481$), while inserting the quaternary MRRW-1 bound of Aaltonen (1979) and McEliece--Rodemich--Rumsey--Welch (1977) ($\approx 0.460751$) raises the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$; and
-(iii) a pure-kernel Lean~4.37.0-rc1 formalization of 18 theorems (all 13 finite Farkas bounds $N = 9..33$, the first inequality of the parametric Delsarte bound, and zero-shadow MRRW-1 certificates at $N = 25, 33$) verified directly from the linear \texttt{UniformRankSystem} hypotheses of Pandya (App.~F.2) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
-We also document exact algebraic and combinatorial barriers encountered when attempting shared-cancellation constructions of open $\mathrm{AME}(10, 6)$ and $\mathrm{AME}(13, 10)$.
+(ii) the direct Delsarte reduction $\mu_N \ge 2^N / A_4^{\mathrm{LP}}(N, k+1)$ requiring only MacWilliams nonnegativity $b_j \ge 0$ and $R b_0 \ge 1$ (without Rains shadow inequalities), where Pandya's Proposition~G.1 matches the quaternary Hamming bound ($\frac{1}{2}\log_2 3 \approx 0.792481$), while inserting the quaternary MRRW-1 bound of Aaltonen (1979) and McEliece--Rodemich--Rumsey--Welch (1977) ($\approx 0.460751$) raises the asymptotic exponent to $\alpha^* = 1 - H_2(\tau_0) - \tau_0 \log_2 3 \approx 0.539249$ where $\tau_0 = (2 - \sqrt{3})/4$;
+(iii) a pure-kernel Lean~4.37.0-rc1 formalization (\texttt{oqp35-ame v2.3.0}) of 62 unique audited declarations with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, comprising an \emph{unconditional end-to-end physical complex density-matrix bridge} (\texttt{PauliAlgebra.lean}, \texttt{ShadowLpReal.lean}, \texttt{DensityMatrixBridge.lean}) that lifts all 13 odd-$N$ bounds (\texttt{mu9\_ge\_4\_physical} through \texttt{mu33\_ge\_859\_physical}) directly from physical $2^N \times 2^N$ Hermitian PSD density matrices without axiomatizing \texttt{UniformRankSystem}, together with an official-interface pure-kernel existence proof of $\mathrm{AME}(13, 26)$ (\texttt{OpenQuantumProblem35.pandya\_ame13\_26\_exists}) compressing all $1{,}716$ balanced $6$-cuts via $Q$-equivariance to $292$ orbit certificates; and
+(iv) documented structural barriers for open cells $\mathrm{AME}(10, 6)$, $\mathrm{AME}(13, 10)$, and $\mathrm{AME}(8, 4)$, including an exact rational global escape barrier ($\Delta_* \ge 786427/140737488355328$) for the $16$-qubit graph local minimum $|\psi_6\rangle$ and a native Clarabel feasibility closure of the 5-copy swap and Walled-Brauer ($S_5, B_{4,1}, B_{3,2}$) PPT SDP hierarchy up to full $120$-dimensional Wedderburn active-2 cross-cut blocks.
 \end{abstract}
 
 \section{Introduction}
@@ -41,7 +41,7 @@ where $\rho_{\mathrm{bin}} = \sum_{a} p_a |u_a\rangle\langle u_a|$ is a $k$-unif
 By Theorem~II.6 of~\cite{pandya2026}, for any odd prime power $q \ge N$, all-cut coupling succeeds if and only if $\mu_N \le q$, where $\mu_N$ is the minimum rank of any (not necessarily equal-spectrum) $k$-uniform $N$-qubit density matrix.
 Consequently, lower bounds on $\mu_N$ directly rule out all-cut constructions of $\mathrm{AME}(N, 2q)$ for all $q < \mu_N$.
 At $N = 13$ the all-cut route to $\mathrm{AME}(13, 26)$ requires $\mu_{13} \le 13$, whereas currently $9 \le \mu_{13} \le 16$.
-An $\mathrm{AME}(13, 26)$ state has since been constructed by a different, mixed-phase method that does not use a low-rank qubit mixture~\cite{pandya2026b}; we confirmed it independently by an exact check over $\mathbb{F}_{13}$ of all $1716$ balanced cuts (all $1{,}249{,}248$ signed conditions, companion repository).
+An $\mathrm{AME}(13, 26)$ state has since been constructed by a different, mixed-phase method that does not use a low-rank qubit mixture~\cite{pandya2026b}; we confirmed it both by an exact check over $\mathbb{F}_{13}$ of all $1{,}716$ balanced cuts ($1{,}249{,}248$ signed conditions) and by a pure-kernel Lean~4 existence proof against the official benchmark interface (Section~\ref{sec:lean}).
 The question $\mu_{13} \le 13$ therefore no longer decides that cell, but $\mu_{13}$ itself remains open.
 
 \section{Shor--Laflamme Enumerators and Exact \texorpdfstring{$R$}{R}-Decoupling}
@@ -158,25 +158,25 @@ Table~\ref{tab:mpmath} reports 60-digit floating-point \texttt{mpmath} evaluatio
 
 \begin{table}[t]
 \centering
-\caption{Exact rational Shadow LP lower bounds $\mu_N \ge \lceil R^* \rceil$ for odd $N = 9..41$ ($N = 9..33$ full LP verified in Lean~4 under \texttt{UniformRankSystem}; $N = 37, 41$ canonical basis in SymPy), compared with Pandya Prop.~G.1.}
+\caption{Exact rational Shadow LP lower bounds $\mu_N \ge \lceil R^* \rceil$ for odd $N = 9..41$ ($N = 9..33$ unconditionally lifted to physical $2^N \times 2^N$ complex density matrices in Lean~4; $N = 37, 41$ canonical basis in SymPy), compared with Pandya Prop.~G.1.}
 \label{tab:finite}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$N$ & $k$ & Exact LP $R^*$ & $\mu_N \ge$ & Prop.~G.1 & Lean~4 Pure Kernel \\
+$N$ & $k$ & Exact LP $R^*$ & $\mu_N \ge$ & Prop.~G.1 & Lean~4 Physical Theorem \\
 \midrule
-9  & 4  & $4$            & 4    & 1  & \texttt{rank\_lower\_bound\_N9\_excludes\_R3} \\
-11 & 5  & $2$            & 2    & 1  & \texttt{rank\_lower\_bound\_N11\_excludes\_R1} \\
-13 & 6  & $44/5$         & 9    & 1  & \texttt{rank\_lower\_bound\_N13\_excludes\_R8} \\
-15 & 7  & $8$            & 8    & 1  & \texttt{rank\_lower\_bound\_N15\_excludes\_R7} \\
-17 & 8  & $160/7$        & 23   & 1  & \texttt{rank\_lower\_bound\_N17\_excludes\_R22} \\
-19 & 9  & $128/7$        & 19   & 1  & \texttt{rank\_lower\_bound\_N19\_excludes\_R18} \\
-21 & 10 & $56$           & 56   & 2  & \texttt{rank\_lower\_bound\_N21\_excludes\_R55} \\
-23 & 11 & $48$           & 48   & 1  & \texttt{rank\_lower\_bound\_N23\_excludes\_R47} \\
-25 & 12 & $1536/11$      & 140  & 3  & \texttt{rank\_lower\_bound\_N25\_excludes\_R139} \\
-27 & 13 & $1312/11$      & 120  & 2  & \texttt{rank\_lower\_bound\_N27\_excludes\_R119} \\
-29 & 14 & $> 398$        & 399  & 5  & \texttt{rank\_lower\_bound\_N29\_excludes\_R398} \\
-31 & 15 & $42880/143$    & 300  & 3  & \texttt{rank\_lower\_bound\_N31\_excludes\_R299} \\
-33 & 16 & $55808/65$     & 859  & 9  & \texttt{rank\_lower\_bound\_N33\_excludes\_R858} \\
+9  & 4  & $4$            & 4    & 1  & \texttt{mu9\_ge\_4\_physical} \\
+11 & 5  & $2$            & 2    & 1  & \texttt{mu11\_ge\_2\_physical} \\
+13 & 6  & $44/5$         & 9    & 1  & \texttt{mu13\_ge\_9\_physical} \\
+15 & 7  & $8$            & 8    & 1  & \texttt{mu15\_ge\_8\_physical} \\
+17 & 8  & $160/7$        & 23   & 1  & \texttt{mu17\_ge\_23\_physical} \\
+19 & 9  & $128/7$        & 19   & 1  & \texttt{mu19\_ge\_19\_physical} \\
+21 & 10 & $56$           & 56   & 2  & \texttt{mu21\_ge\_56\_physical} \\
+23 & 11 & $48$           & 48   & 1  & \texttt{mu23\_ge\_48\_physical} \\
+25 & 12 & $1536/11$      & 140  & 3  & \texttt{mu25\_ge\_140\_physical} \\
+27 & 13 & $1312/11$      & 120  & 2  & \texttt{mu27\_ge\_120\_physical} \\
+29 & 14 & $> 398$        & 399  & 5  & \texttt{mu29\_ge\_399\_physical} \\
+31 & 15 & $42880/143$    & 300  & 3  & \texttt{mu31\_ge\_300\_physical} \\
+33 & 16 & $55808/65$     & 859  & 9  & \texttt{mu33\_ge\_859\_physical} \\
 37 & 18 & $470528/221$   & 2130 & 17 & SymPy exact canonical basis \\
 41 & 20 & $1705472/323$  & 5281 & 32 & SymPy exact canonical basis \\
 \bottomrule
@@ -200,26 +200,29 @@ $N$ & $t$ & $2^N d_0 / Q(0)$ & $\frac{1}{N}\log_2(2^N d_0 / Q(0))$ & Deficit $(\
 \end{tabular}
 \end{table}
 
-\section{Pure-Kernel Lean~4.37.0-rc1 Verification}
-All finite bounds in Table~\ref{tab:finite} ($N = 9..33$), the first inequality $2^N d_0 \le R \cdot F(0)$ of Proposition~\ref{thm:delsarte}, and the zero-shadow MRRW-1 certificates at $N = 25, 33$ are formally verified in Lean~4.37.0-rc1 (Mathlib4) \emph{under the linear \texttt{UniformRankSystem} hypotheses of Pandya~\cite{pandya2026} (Appendix~F.2)}; deriving those linear inequalities from Hilbert-space density matrices (as well as defining $A_4^{\mathrm{LP}}$ itself) is not formalized in Lean, whereas all Krawtchouk, MacWilliams, Shadow, and Farkas algebraic reductions are proved completely inside the kernel:
+\section{Pure-Kernel Lean~4.37.0-rc1 Verification}\label{sec:lean}
+The companion Lean~4.37.0-rc1 (Mathlib4) repository \texttt{oqp35-ame v2.3.0}~\cite{hsieh2026repo} verifies 62 unique audited declarations across $5{,}109$ build jobs with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{admit}, and zero custom axioms, depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+Unlike earlier algebraic-only formalizations that axiomatized \texttt{UniformRankSystem}, \texttt{v2.3.0} closes the full physical Hilbert-space bridge for all finite odd-$N$ bounds and formally proves existence of $\mathrm{AME}(13, 26)$ against the official benchmark interface:
 \sloppy
 \begin{itemize}
-  \item \texttt{Oqp35Ame/ShadowLpCore.lean} defines \texttt{fastChoose} (proved equal to \texttt{Nat.choose}), \texttt{krawtchouk4Int}, \texttt{macWilliams}, \texttt{shadowTransform}, \texttt{UniformRankSystem}, and the universal refutation theorem \texttt{false\_of\_farkas\_cert}.
-  \item \texttt{Oqp35Ame/RankBoundsCert.lean} proves all 13 finite bounds $N = 9..33$ directly by kernel \texttt{decide} reduction on exact integer Farkas certificates.
-  \item \texttt{Oqp35Ame/MrrwBound.lean} proves the first inequality of Proposition~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}) and the zero-shadow MRRW-1 certificates \texttt{mrrw1\_zero\_shadow\_N25\_excludes\_R13} and \texttt{mrrw1\_zero\_shadow\_N33\_excludes\_R167}.
-  \item Automated auditing (\texttt{scripts/audit.sh} and \texttt{CheckAxioms.lean}) confirms zero occurrences of \texttt{sorry}, \texttt{native\_decide}, \texttt{admit}, or custom \texttt{axiom}, with all 18 exported theorems depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \textbf{Core Shadow LP \& MRRW-1 certificates}: \texttt{Oqp35Ame/ShadowLpCore.lean}, \texttt{RankBoundsCert.lean}, and \texttt{MrrwBound.lean} define \texttt{fastChoose} (proved equal to \texttt{Nat.choose}), \texttt{krawtchouk4Int}, \texttt{macWilliams}, \texttt{shadowTransform}, \texttt{UniformRankSystem}, and \texttt{false\_of\_farkas\_cert}, verifying all 13 finite Farkas certificates ($N = 9..33$), the parametric inequality $2^N d_0 \le R \cdot F(0)$ of Proposition~\ref{thm:delsarte} (\texttt{delsarte\_rank\_lower\_bound}), and zero-shadow MRRW-1 certificates at $N = 25, 33$ (defining $A_4^{\mathrm{LP}}$ itself remains outside the Lean development).
+  \item \textbf{Unconditional physical complex density-matrix bridge}: \texttt{Oqp35Ame/PauliAlgebra.lean}, \texttt{ShadowLpReal.lean}, and \texttt{DensityMatrixBridge.lean} formalize $N$-qubit Pauli operators, Hermitian positive-semidefinite density matrices of rank at most $R$, partial traces, $k$-uniformity, Shor--Laflamme enumerators, quantum MacWilliams identities, Rains shadow nonnegativity, and Cauchy--Schwarz / complementary purity inequalities directly over $\mathbb{C}^{2^N \times 2^N}$. They lift all 13 finite bounds unconditionally to physical density matrices (\texttt{mu9\_ge\_4\_physical} through \texttt{mu33\_ge\_859\_physical} in Table~\ref{tab:finite}).
+  \item \textbf{Official-interface $\mathrm{AME}(13, 26)$ existence proof}: \texttt{Oqp35Ame/Ame13\_26Core.lean}, \texttt{Ame13\_26Cert.lean}, \texttt{Ame13\_26Bridge.lean}, and \texttt{Ame13\_26Official.lean}, together with \texttt{Challenge.lean} and \texttt{Solution.lean}, discharge \texttt{OpenQuantumProblem35.\allowbreak pandya\_ame13\_26\_exists} (\texttt{ExistsAME 13 26}) inside the pure kernel by compressing all $\binom{13}{6} = 1{,}716$ balanced $6$-cuts via $Q$-equivariance into $292$ orbit certificates.
+  \item \textbf{Automated auditing}: \texttt{scripts/audit.sh} and \texttt{CheckAxioms.lean} verify all 62 unique exported declarations against the standard Lean~4 axiom allowlist.
 \end{itemize}
 \fussy
 
 \section{Documented Barriers Beyond All-Cut Coupling}
-To clarify the boundary of current constructions for open $\mathrm{AME}(N, d)$ cells, we also record three verified structural barriers from our companion Python suite:
+To clarify the boundary of current constructions and convex relaxations for open $\mathrm{AME}(N, d)$ cells, we record five verified structural barriers from our companion Python and native SDP suite~\cite{hsieh2026repo}:
 \begin{enumerate}
-  \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (which would rule out the all-cut route to $\mathrm{AME}(13, 26)$; the cell itself is settled by the mixed-phase construction of~\cite{pandya2026b}) requires 2-copy or state-polynomial SDPs.
+  \item \textbf{1-copy LP tightness at $N = 13$}: Adding complementary purity bounds, Pauli weight ceilings, and equal-spectrum projector equality ($b_0 = 1/R$) still yields $\mu_{13} \ge 9$, showing that pushing $\mu_{13}$ toward $14$ (which would rule out the all-cut route to $\mathrm{AME}(13, 26)$; the cell itself is settled by~\cite{pandya2026b} and formalized in Section~\ref{sec:lean}) requires 2-copy or state-polynomial SDPs.
   \item \textbf{Even-$N$ single-pair obstruction for $\mathrm{AME}(10, 6)$}: We constructed an exact $\mathbb{Z}_{10}$-circulant $\mathrm{AME}(10, 3)$ graph state (first row \texttt{[0,0,1,1,1,2,1,1,1,0]}, all 252 cuts full rank over $\mathbb{F}_3$). Unlike odd $N = 7, 9$ where $|B| = |S| + 1$ permits single-pair image exclusion $T_{ab}^S = 0$, at even $N = 10$ ($|S| = |B| = 5$) every pair of pure $\mathrm{AME}(10, 3)$ branches produces scaled-unitary cross-blocks $T_{ab}^S \in 3^{-5} U(3^5)$ that never vanish individually. Multi-branch $\mathbb{F}_3^2$ phase cancellation reduces the $6^{10}$-dim problem exactly to 9 ten-qubit modes, where L-BFGS-B hits a nonzero stationary plateau (\texttt{mean\_loss\_scaled = 1.817e-02}, $\|\nabla\|_2 = 2.30 \times 10^{-7}$).
   \item \textbf{Combinatorial incidence wall for $\mathrm{AME}(13, 10)$}: We constructed an unweighted $\mathbb{Z}_{13}$-circulant $\mathrm{AME}(13, 5)$ graph state (first row \texttt{[0,0,1,0,0,1,1,1,1,0,0,1,0]}, all 1,716 cuts rank 6 over $\mathbb{F}_5$, 1,716 distinct left-nullvectors) and coupled it to a 6-uniform rank-16 $[[13, 4, 3]]_2$ stabilizer projector. Because 1,678/1,716 cuts support 7 non-identity logical Paulis (12,316 total cut-Pauli incidences; 447--765 cuts per $\delta$-union across 120 pairs), naive $\mathbb{F}_5^{13}$ single-pair image exclusion faces a union-bound expectation of $5^{13}(4/5)^{648} \approx 10^{-54}$, and coordinate descent stalls at 13,090/71,256 violations.
+  \item \textbf{$\mathrm{AME}(8, 4)$ landscape rigidity and exact escape barrier}: For the $16$-qubit binary graph state $|\psi_6\rangle$ ($B_6$, $58/70$ perfect $4$-cuts, total purity defect $E_{\mathrm{total}} = 6/256$), exact spectral analysis on the $131{,}071$-dimensional unit sphere proves that $|\psi_6\rangle$ is a strict local minimum with $0$ negative Hessian modes, $121$ pure-gauge zero modes, and transverse curvature $H_\perp \succeq \frac{1}{32} I$, surrounded by an exact rational global escape barrier $\Delta_* \ge 786427 / 140737488355328 \approx 5.588 \times 10^{-9}$. Exhaustive search over all $7{,}260$ Hamming-2 graph neighbors finds $0$ states with defect $< 6/256$, and the $6$-graph coherent-span transition barrier is tightly bracketed by $0.052329 \le \Delta_{\mathrm{sparse}}^* \le 0.056027$.
+  \item \textbf{$\mathrm{AME}(8, 4)$ 5-copy swap and Walled-Brauer PPT SDP hierarchy closure (R48--R55)}: Moving beyond local search to global nonexistence proofs, we first proved an exact $3$-dimensional joint cone exposure certificate in SymPy (blocks $226, 273, 296, 303$ with integer weights $[551249569, 24421879785, 1563774977, 97799]$ satisfying $R^\top w = 0$), which uniquely locks $x_1 = 4^{-8}$ and $x_2 = x_3 = 4^{-7}$ and reduces the $S_8$-symmetrized $3/4/5$-copy affine dimension from $254$ to $251$. Solving the resulting $251$-variable, $2{,}068$-block ($317$ 3-copy, $42$ $B_{2,2}$, $15$ $B_{3,1}$, $1{,}694$ 5-copy), $276$-scalar SDP natively via Clarabel~0.11.1 produces a strictly feasible interior witness in $0.642$\,s ($27$ iterations, primal/dual residuals $2.27 \times 10^{-13}$ / $1.87 \times 10^{-13}$, unpreconditioned 5-copy $\lambda_{\min} = +6.803 \times 10^{-7}$, preconditioned $\lambda_{\min} = +1.356 \times 10^{-2}$, $0$ violations across all $18{,}617$ prior cuts), independently verified across all $2{,}068$ matrix blocks. We then constructed the full $120$-dimensional Wedderburn irreducible decompositions of $S_5$ (dimensions $[1,4,4,5,5,6]$), $B_{4,1}(4)$ ($[1,2,3,3,4,4,8]$), and $B_{3,2}(4)$ ($[1,1,1,2,2,6,6,6]$; $\sum m^2 = 119$ at $d=4$ and $120$ at $d=7$), calibrated every block against the exact $\mathbb{F}_7$ MDS $\mathrm{AME}(8, 7)$ state, and augmented the model with cross-cut active-2 blocks (including twenty $16 \times 16$ $S_5$ blocks) plus $110$ independent $P_{\wedge^5} = 0$ identities harvested from $14{,}990$ $7$-site subwords ($3{,}825$ variables, $16{,}765$ constraints, $550$ PSD blocks). Because all $110$ identities are absorbed by auxiliary orbits ($\mathrm{aux\_rank} = 110$, $\mathrm{base\_proj\_rank} = 0$) and Clarabel again converges cleanly to a feasible trajectory in $2.864$\,s ($r_{\mathrm{prim}} = 3.66 \times 10^{-7}$, $\kappa/\tau = 4.31 \times 10^{-7}$, $\max |x| = 0.986$), we conclude that the 5-copy $S_8$-invariant swap/Walled-Brauer PPT hierarchy cannot refute $\mathrm{AME}(8, 4)$.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{pandya2026}
 P.~Pandya, \emph{Explicit Absolutely Maximally Entangled states in dimensions twice a prime power}, arXiv:2611.17216v1 (2026).
 \bibitem{pandya2026b}
@@ -238,6 +241,8 @@ M.~Aaltonen, \emph{A new upper bound on nonbinary block codes}, Discrete Math.\ 
 A.~Ashikhmin and S.~Litsyn, \emph{Upper bounds on the size of quantum codes}, IEEE Trans.\ Inf.\ Theory \textbf{45}(4), 1206--1215 (1999), arXiv:quant-ph/9709049.
 \bibitem{formalconjectures}
 Google DeepMind, \emph{FormalConjectures: Open Quantum Problem \#35}, GitHub Issue~\#3452 (2026).
+\bibitem{hsieh2026repo}
+C.-H.~Hsieh, \emph{oqp35-ame v2.3.0: Pure-Kernel Lean~4 Physical Verification and Exact Arithmetic Suite for Open Quantum Problem \#35}, GitHub repository \texttt{Sun16z/oqp35-ame}, Zenodo DOI \texttt{10.5281/zenodo.24738986} (2026).
 \end{thebibliography}
 
 \end{document}
