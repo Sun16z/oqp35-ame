@@ -1,6 +1,8 @@
 # `oqp35-ame`: Pure-Kernel Lean 4 Formalization of `AME(13, 26)` & Physical Rank Bounds for OQP #35
 
-[[https://zenodo.org/badge/DOI/10.5281/zenodo.24738986.svg]](https://doi.org/10.5281/zenodo.24738986)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24738986.svg)](https://doi.org/10.5281/zenodo.24738986)
+
+**TL;DR:** Pure-kernel Lean 4 formalization of AME(13, 26) and physical density-matrix rank bounds for Open Quantum Problem #35, with exact-arithmetic certificates.
 
 Formalization and exact-arithmetic research repository targeting Google DeepMind's `formal-conjectures` **Open Quantum Problem #35** (Existence of Absolutely Maximally Entangled states $\mathrm{AME}(n, d)$, [Issue #3452](https://github.com/google-deepmind/formal-conjectures/issues/3452)) and Pandya ([arXiv:2611.17216](https://arxiv.org/abs/2611.17216), [arXiv:2612.00509](https://arxiv.org/abs/2612.00509)).
 
@@ -31,3 +33,11 @@ Formalization and exact-arithmetic research repository targeting Google DeepMind
 bash scripts/audit.sh
 lake comparator --config=comparator.json --inadvisably-no-sandbox  # macOS (omit sandbox flag on Linux)
 ```
+
+## How to cite
+
+Chi Hsien Hsieh. *Pure-Kernel Lean 4 Formalization of AME(13, 26) & Physical Rank Bounds for OQP #35*. Zenodo. [doi:10.5281/zenodo.24738986](https://doi.org/10.5281/zenodo.24738986)
+
+## License
+
+See `LICENSE` in this repository.
